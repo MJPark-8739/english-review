@@ -785,7 +785,7 @@ const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 const median=a=>{if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y);return s[s.length>>1]};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const APP_VER='2.4';
+const APP_VER='2.5';
 function toast(msg,ms=2600){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),ms)}
 function wavg(pairs){let s=0,w=0;for(const [v,k] of pairs)if(v!=null&&!isNaN(v)){s+=v*k;w+=k}return w?s/w:null}
 const IS_IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -1341,7 +1341,7 @@ function compareWithTeacher(te,me,item,prof){
       // only a clear swap (teacher high where I am low, or the reverse) on a word that matters; ~an octave = tracking error
       const swap=(w.te.level>=2.5&&meS.level<=-0.5)||(w.te.level<=-2.5&&meS.level>=0.5);
       if(w.judged&&!w.func&&Math.abs(dl)<9&&(swap&&Math.abs(dl)>=3.5||Math.abs(dl)>=6)){const contRise=dl<0&&w.phraseEnd&&w.te.voiced>=5&&(sT==='rise'||(w.te.lift||0)>=4);
-        const t=contRise?'선생님은 이 끝을 올려요 (말이 이어지는 느낌) → 내리지 말고 끝을 올려 주세요':dl<0?'선생님보다 많이 낮아요 → 더 높게':'선생님보다 많이 높아요 → 조금 낮게';
+        const t=contRise?((w.me.lift||0)>=2?'선생님은 이 끝을 크게 올려요 (말이 이어지는 느낌) → 끝을 더 높이 올려 주세요':'선생님은 이 끝을 올려요 (말이 이어지는 느낌) → 내리지 말고 끝을 올려 주세요'):dl<0?'선생님보다 많이 낮아요 → 더 높게':'선생님보다 많이 높아요 → 조금 낮게';
         w.lvNote=t;w.notes.push({sev:1,t});if(!shapeHints.find(h=>h.w===w))shapeHints.push({w,sev:1,level:dl,t})}
       const relT=w.te.dur/Math.max(0.3,te.dur),relM=w.me.dur/Math.max(0.3,me.dur);w.durRatio=relM/Math.max(1e-3,relT);
       if(!w.func&&w.durRatio<0.6&&(w.stressT||relT>0.08))w.notes.push({sev:1,t:'너무 짧아요 → 조금 더 길게 (강세)'});
@@ -1489,6 +1489,15 @@ function parseAzure(j){const nb=(j.NBest||[])[0];if(!nb)return null;const pa=nb.
 /* ===================== practice flow ===================== */
 const teacherCache={};
 let cur=null,cap=null,capT=null,recognizer=null,recTimer=null;
+// for analysis only: if the clip has a separate sound before the first timed word (or after the last), separated by >= 0.15 s of quiet, silence it
+function maskOutsideWords(pcm,words){if(!Array.isArray(words)||!words.length||!(+words[0].s>=0)||!(+words[words.length-1].e>0))return pcm;
+  const hop=160,n=Math.floor(pcm.length/hop),r=new Float32Array(n);let mx=0;for(let f=0;f<n;f++){let e=0;for(let j=f*hop;j<(f+1)*hop;j++)e+=pcm[j]*pcm[j];r[f]=Math.sqrt(e/hop);if(r[f]>mx)mx=r[f]}
+  const q=Math.max(mx*0.03,Math.min(0.004,noiseFloor(r)*4)),RUN=15;let a=0,b=n;
+  {let run=0;for(let f=Math.min(n-1,Math.floor(+words[0].s*100));f>=0;f--){if(r[f]<=q){if(++run>=RUN){a=f+RUN;break}}else run=0}}
+  {let run=0;for(let f=Math.max(0,Math.ceil(+words[words.length-1].e*100)+5);f<n;f++){if(r[f]<=q){if(++run>=RUN){b=f-RUN+1;break}}else run=0}}
+  const before=r.slice(0,Math.max(0,a-RUN)).some(x=>x>q*3),after=r.slice(Math.min(n,b+RUN)).some(x=>x>q*3);if(!before&&!after)return pcm;
+  const o=Float32Array.from(pcm),fade=320;if(before){const A=a*hop;for(let i=0;i<A;i++)o[i]=0;for(let i=0;i<fade&&A+i<o.length;i++)o[A+i]*=i/fade}
+  if(after){const B=b*hop;for(let i=B;i<o.length;i++)o[i]=0;for(let i=0;i<fade&&B-1-i>=0;i++)o[B-1-i]*=i/fade}return o}
 async function getTeacher(item){
   if(item.id in teacherCache)return teacherCache[item.id];
   let arr=null,local=false,type='audio/mp4';
@@ -1499,7 +1508,7 @@ async function getTeacher(item){
     if(cached&&cached.buf)arr=cached.buf;
     else{try{let r=null;if(state.bank.source==='github'||state.bank.source==='github-cache'){r=await gh.raw(path)}else{r=await fetch(path);if(!r.ok)r=null}if(r){arr=await r.arrayBuffer();idb.set(ck,{buf:arr,at:Date.now()})}}catch(e){}}
     if(!arr)return null;}
-  try{const buf=await decodeAudio(arr);const pcm=resample(buf.getChannelData(0),buf.sampleRate);const t={blob:new Blob([arr],{type}),pcm,an:analyzeVoice(pcm),local};teacherCache[item.id]=t;return t}
+  try{const buf=await decodeAudio(arr);const pcm=resample(buf.getChannelData(0),buf.sampleRate);const t={blob:new Blob([arr],{type}),pcm,an:analyzeVoice(local?pcm:maskOutsideWords(pcm,item.words)),local};teacherCache[item.id]=t;return t}
   catch(e){teacherCache[item.id]=null;return null}
 }
 function teacherLabel(){const t=cur&&cur.teacher;return t?(t.local?'▶ 선생님(내 녹음)':'▶ 선생님'):t===null?'▶ 대체음성':'▶ 선생님'}
@@ -2069,24 +2078,27 @@ function renderPointsCard(item,text){const L=itemPoints(item,text),box=$('#c-poi
 function spanOf(words,wn,get){const want=wn.split(' ');for(let i=0;i<words.length;i++){const acc=[];let j=i;while(j<words.length&&acc.length<want.length){acc.push(...baseTokens(get(words[j])));j++}if(acc.join(' ')===wn)return[i,j-1]}return null}
 function azWordsFor(att,wn){const aw=(att.azure&&att.azure.words||[]).filter(w=>w.err!=='Insertion');const r=spanOf(aw,wn,w=>w.w);return r?aw.slice(r[0],r[1]+1):[]}
 // how this take did on each point the teacher made
-function pointChecks(att,list){const ws=att.cmp?att.cmp.words:[];
+// longest quiet run strictly between the first and last sound of a span (leading/trailing quiet, e.g. the pause after "help.", is ignored)
+function innerGap(an,a,b){if(!an||!an.rms)return 0;const q=an.gate*0.6;while(a<=b&&an.rms[a]<=q)a++;while(b>=a&&an.rms[b]<=q)b--;let run=0,best=0;for(let f=a;f<=b;f++){if(an.rms[f]<=q){run++;if(run>best)best=run}else run=0}return best}
+function soundLen(an,a,b){if(!an||!an.rms)return 0;const q=an.gate*0.6;while(a<=b&&an.rms[a]<=q)a++;while(b>=a&&an.rms[b]<=q)b--;return Math.max(0,b-a+1)}
+function pointChecks(att,list){const ws=att.cmp?att.cmp.words:[];const tan=att.te&&att.te.an;
   return list.map(x=>{const r=ws.length?spanOf(ws,x.wn,w=>w.w):null,sub=r?ws.slice(r[0],r[1]+1):[];
     if(x.k==='phoneme'){const aw=azWordsFor(att,x.wn);if(aw.length&&aw.some(w=>w.acc!=null)){const acc=Math.round(mean(aw.map(w=>w.acc??0)));const low=aw.flatMap(w=>(w.phonemes||[]).filter(p=>p.acc!=null&&p.acc<60).map(p=>`/${p.p}/ ${Math.round(p.acc)}`));return{s:aw.some(w=>w.err==='Omission')||acc<60?'bad':acc<80||low.length?'warn':'ok',t:`발음 ${acc}점${low.length?' · 약한 소리 '+low.slice(0,2).join(', '):''}`}}
       return{s:'',t:att.azure?'점수 없음':'정밀 평가(Azure)를 켜면 소리 점수가 나와요'}}
     if(!sub.length||!sub.every(w=>w.me))return{s:'',t:'비교할 소리가 부족해요'};
-    if(x.k==='linking'){const me=att.me;let run=0,best=0;for(let f=sub[0].ua;f<=sub[sub.length-1].ub;f++){if(me.rms[f]<=me.gate*0.6){run++;if(run>best)best=run}else run=0}const g=best/100;
-      return g>=0.18?{s:'bad',t:`중간에 ${g.toFixed(1)}초 끊겼어요 → 한 덩어리로`}:g>=0.12?{s:'warn',t:'살짝 끊겼어요 → 더 붙여서'}:{s:'ok',t:'끊지 않고 이어 말했어요'}}
+    const gM=innerGap(att.me,sub[0].ua,sub[sub.length-1].ub)/100,gT=tan?innerGap(tan,sub[0].ta,sub[sub.length-1].tb)/100:0;
+    if(x.k==='linking'){const g=gM,extra=g-gT;
+      return g>=0.18&&extra>=0.1?{s:'bad',t:`중간에 ${g.toFixed(1)}초 끊겼어요 → 한 덩어리로`}:g>=0.12&&extra>=0.06?{s:'warn',t:'살짝 끊겼어요 → 더 붙여서'}:{s:'ok',t:'끊지 않고 이어 말했어요'}}
     if(x.k==='intonation'){const sev=Math.max(0,...sub.map(w=>w.shapeSev||0));const lv=sub.find(w=>w.lvNote);
-      const me=att.me,te=att.te&&att.te.an;const longest=(an,a,b)=>{let run=0,best=0;for(let f=a;f<=b;f++){if(an.rms[f]<=an.gate*0.6){run++;if(run>best)best=run}else run=0}return best};
-      const brM=longest(me,sub[0].ua,sub[sub.length-1].ub),brT=te?longest(te,sub[0].ta,sub[sub.length-1].tb):0;
+      const brM=gM*100,brT=gT*100;
       if(sev>=2)return{s:'bad',t:'높낮이 방향이 반대예요 → 선생님 멜로디 다시 듣기'};
       if(brM>=18&&brT<10)return{s:'warn',t:`중간에 ${(brM/100).toFixed(1)}초 끊겼어요 → 한 흐름으로`};
       if(sev||lv)return{s:'warn',t:sev?'높낮이 움직임이 약해요':`'${lv.w}' — ${lv.lvNote}`};return{s:'ok',t:'높낮이 흐름이 선생님과 비슷해요'}}
     if(x.k==='stress'){const loud=sub.filter(w=>w.func&&!w.stressT&&w.promM!=null&&w.promM>=0.9&&(w.promT==null||w.promT<=0.2));const weak=sub.filter(w=>(w.stressT||(w.promT!=null&&w.promT>=0.6))&&w.promM!=null&&w.promT!=null&&w.promM<Math.min(0.8,w.promT)-0.8);const step=sub.find(w=>w.stepMiss);
       if(step)return{s:'bad',t:`'${step.w}' 앞에서 낮췄다가 올리는 계단이 작아요`};if(weak.length)return{s:'warn',t:`'${weak[0].w}'를 더 세게(높게·길게)`};if(loud.length)return{s:'warn',t:`'${loud[0].w}'는 약하게`};return{s:'ok',t:'강세 위치가 선생님과 비슷해요'}}
-    if(x.k==='rhythm'){const tT=att.te&&att.te.an?att.te.an.dur:0,tM=att.me.dur;const dT=sub.reduce((a,w)=>a+(w.te?w.te.dur:0),0),dM=sub.reduce((a,w)=>a+w.me.dur,0);if(!(tT>0&&tM>0&&dT>0))return{s:'',t:'비교할 소리가 부족해요'};
-      const ratio=(dM/tM)/(dT/tT);const me=att.me;let run=0,best=0;for(let f=sub[0].ua;f<=sub[sub.length-1].ub;f++){if(me.rms[f]<=me.gate*0.6){run++;if(run>best)best=run}else run=0}
-      if(best>=20)return{s:'bad',t:`중간에 ${(best/100).toFixed(1)}초 끊겼어요`};if(ratio>1.5||ratio<0.65)return{s:'bad',t:ratio>1?'이 부분을 너무 끌었어요':'이 부분이 너무 빨라요'};if(ratio>1.3||ratio<0.77)return{s:'warn',t:ratio>1?'조금 느려요':'조금 빨라요'};return{s:'ok',t:'박자가 선생님과 비슷해요'}}
+    if(x.k==='rhythm'){const tT=tan?tan.dur:0,tM=att.me.dur;const dT=tan?soundLen(tan,sub[0].ta,sub[sub.length-1].tb)/100:0,dM=soundLen(att.me,sub[0].ua,sub[sub.length-1].ub)/100;if(!(tT>0&&tM>0&&dT>0&&dM>0))return{s:'',t:'비교할 소리가 부족해요'};
+      const ratio=(dM/tM)/(dT/tT);
+      if(gM>=0.2&&gM-gT>=0.12)return{s:'bad',t:`중간에 ${gM.toFixed(1)}초 끊겼어요`};if(ratio>1.5||ratio<0.65)return{s:'bad',t:ratio>1?'이 부분을 너무 끌었어요':'이 부분이 너무 빨라요'};if(ratio>1.3||ratio<0.77)return{s:'warn',t:ratio>1?'조금 느려요':'조금 빨라요'};return{s:'ok',t:'박자가 선생님과 비슷해요'}}
     return{s:'',t:''}})}
 function renderPointChecks(att,item,text,boxSel,listSel){const L=itemPoints(item,text),box=$(boxSel);if(!L.length||!att||!att.view){box.hidden=true;return}const C=pointChecks(att,L);$(listSel).innerHTML=L.map((x,i)=>pointLi(x,C[i])).join('');box.hidden=false}
 // word indices that carry a point (for the dot on chips)
