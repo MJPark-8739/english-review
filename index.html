@@ -785,7 +785,7 @@ const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 const median=a=>{if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y);return s[s.length>>1]};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const APP_VER='2.5';
+const APP_VER='2.6';
 function toast(msg,ms=2600){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),ms)}
 function wavg(pairs){let s=0,w=0;for(const [v,k] of pairs)if(v!=null&&!isNaN(v)){s+=v*k;w+=k}return w?s/w:null}
 const IS_IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -1461,6 +1461,12 @@ function loadSpeechSDK(){if(window.SpeechSDK)return Promise.resolve();if(sdkProm
 function azureUsage(){const m=todayStr().slice(0,7),u=store.get('bear.azure.usage',{});return u.m===m?u:{m,secs:0,n:0}}
 // Azure reads the reference word by word: curly apostrophes (you’ll) and pattern marks (… ~ —) must not reach it
 function azureRef(t){return String(t||'').replace(/[’‘`´]/g,"'").replace(/[…~—–]/g,' ').replace(/\s+/g,' ').trim()}
+// what an Azure failure most likely means, in plain words
+function azureErrText(e){const m=String(e&&e.message||e||'');
+  if(/429|too many|quota|exceed/i.test(m))return '이번 달 Azure 무료 사용량을 넘었어요 (다음 달에 다시 돼요)';
+  if(/401|403|authenticat|forbidden|subscription|disabled|invalid.*key|1006|unauthori/i.test(m))return 'Azure 접속이 거절됐어요 — 무료 체험(30일)이 끝나 구독이 꺼졌거나 키·리전이 바뀐 경우가 많아요. Azure 포털에서 구독 상태를 확인해 주세요';
+  if(/timeout|network|websocket|connection|offline|failed to fetch/i.test(m))return '인터넷 연결이 불안정해서 Azure에 닿지 못했어요';
+  return m||'알 수 없는 오류'}
 async function azureAssess(pcm16,refText){refText=azureRef(refText);
   await loadSpeechSDK();const S=window.SpeechSDK,s=state.settings;{const u=azureUsage();u.secs+=pcm16.length/16000;u.n++;store.set('bear.azure.usage',u)}
   const cfg=S.SpeechConfig.fromSubscription(s.azureKey.trim(),(s.azureRegion||'koreacentral').trim());cfg.speechRecognitionLanguage='en-US';
@@ -1647,7 +1653,7 @@ async function analyzeAttempt(blob,transcripts){
   const te=c.teacher||null;
   if(te&&te.an&&!te.local&&!c.profile&&item.words)c.profile=te.profile||(te.profile=teacherProfile(te.an,item.words,item.text));
   const att={id:Date.now(),item,blob,me,te,cmp:te&&te.an?compareWithTeacher(te.an,me,item,te.local?null:c.profile):null,asr:null,asrState:null,azure:null};
-  if(state.settings.azureKey&&state.settings.azureKey.trim()){$('#rec-msg').textContent='정밀 평가 중…';try{att.azure=parseAzure(await azureAssess(pcm16,item.text))}catch(e){toast('정밀 평가 실패: '+e.message)}}
+  if(state.settings.azureKey&&state.settings.azureKey.trim()){$('#rec-msg').textContent='정밀 평가 중…';try{att.azure=parseAzure(await azureAssess(pcm16,item.text))}catch(e){att.azureErr=azureErrText(e);toast('정밀 평가 실패: '+att.azureErr,5000)}}
   if(!att.azure&&transcripts)att.asr=asrCompare(item.text,transcripts);
   if(cur!==c)return;
   c.attempts.push(att);c.current=att;finalizeAttempt(att);renderResult(att);
@@ -1734,6 +1740,7 @@ function finalizeAttempt(att){
   else hints.push({c:'info',p:0,t:'선생님 소리나 내 소리가 너무 짧아서 비교하지 못했어요.'});
   hints.sort((a,b)=>b.p-a.p);
   if(!hints.some(h=>h.c!=='info'))hints.unshift({c:'good',p:9,t:cmp?'억양·리듬이 선생님과 잘 맞아요. 한 번 더 들어보고 똑같이 따라 해보세요.':'좋아요. 한 번 더 따라 해보세요.'});
+  if(att.azureErr)hints.unshift({c:'',p:9,t:'발음 점수 없음 — '+att.azureErr+(cmp?' (억양·리듬·강세는 선생님 녹음과 비교해 그대로 채점했어요)':' (선생님 녹음이 없는 문장이라 이번엔 점수를 낼 수 없어요)')});
   if(broken){overall=null;hints.unshift({c:'bad',p:10,t:'녹음이 문장과 거의 맞지 않아요 (중간에 끊겼거나 다른 소리가 들어갔어요) — 이번 녹음은 점수에 넣지 않았어요. 다시 녹음해 주세요.'})}
   att.view={toks,extras,parts,overall,hints:hints.slice(0,5),broken};if(!broken){saveTake(att);logTry(att)}
   if(cur){const vals=cur.attempts.map(a=>a.view&&a.view.overall).filter(v=>v!=null);cur.best=vals.length?Math.max(...vals):null}
@@ -2053,7 +2060,7 @@ function bindSettings(){
     if(!pcm){m.textContent='점검에 쓸 선생님 녹음이 없어요 (자료 연결 후 다시)';return}
     try{const a=parseAzure(await azureAssess(pcm,ref));if(!a){m.textContent='응답은 왔지만 결과가 비어 있어요';return}
       m.textContent=`연결됨 · 발음 ${Math.round(a.acc)}${a.pros!=null?` · 운율 ${Math.round(a.pros)}`:' · 운율 점수 없음(리전에 따라 안 나올 수 있어요)'} · 음소 ${a.words.reduce((n,w)=>n+(w.phonemes||[]).length,0)}개 채점`;renderSettings()}
-    catch(e){m.textContent='실패: '+e.message+' — 키와 리전(예: koreacentral)을 확인해 주세요'}});
+    catch(e){m.textContent='실패: '+azureErrText(e)+' ('+String(e&&e.message||e).slice(0,120)+')'}});
   $('#btn-clear-cache').addEventListener('click',async()=>{await idb.clear();for(const k of Object.keys(teacherCache))delete teacherCache[k];toast('음성 캐시를 비웠어요')});
   let resetArmed=0;$('#btn-reset').addEventListener('click',()=>{if(Date.now()-resetArmed<5000){state.progress={};state.log=[];saveProgress();resetArmed=0;$('#reset-confirm').hidden=true;toast('기록을 모두 지웠어요');renderToday()}else{resetArmed=Date.now();$('#reset-confirm').hidden=false;setTimeout(()=>{$('#reset-confirm').hidden=true},5000)}});
 }
@@ -2169,7 +2176,7 @@ async function tSubmit(){const T=tst.cur;if(!T||T.sel<0||!T.takes[T.sel])return;
 async function tCheck(T){
   const it=sItem(state.bank.byId[T.id]);$('#t-rec').disabled=true;$('#t-hint-btn').disabled=true;
   T.azure=null;
-  if(state.settings.azureKey&&state.settings.azureKey.trim()){$('#t-msg').textContent='정밀 평가 중…';try{T.azure=parseAzure(await azureAssess(T.me.pcm,it.text));if(T.azure&&T.azure.text)T.asr=asrCompare(it.text,[T.azure.text])}catch(e){T.asrErr='정밀 평가 실패: '+e.message}}
+  if(state.settings.azureKey&&state.settings.azureKey.trim()){$('#t-msg').textContent='정밀 평가 중…';try{T.azure=parseAzure(await azureAssess(T.me.pcm,it.text));if(T.azure&&T.azure.text)T.asr=asrCompare(it.text,[T.azure.text])}catch(e){T.asrErr='정밀 평가 실패: '+azureErrText(e)}}
   if(!T.asr&&state.settings.asrMode==='device'&&state.settings.asrConsent){$('#t-msg').textContent=asr.ready?'내가 말한 문장 확인 중…':asr.text();
     try{const text=await asr.run(asrInput(T.me));if(tst&&tst.cur===T)T.asr=asrCompare(it.text,[text])}catch(e){T.asrErr=e.message}}
   // the same speaking score as in practice (intonation, rhythm, stress, words) — kept only if the answer is right
