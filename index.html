@@ -789,7 +789,7 @@ const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 const median=a=>{if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y);return s[s.length>>1]};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const APP_VER='2.9';
+const APP_VER='3.0';
 function scrollTop0(){const sc=document.getElementById('scroller');if(sc)sc.scrollTop=0;window.scrollTo(0,0)}
 function toast(msg,ms=2600){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),ms)}
 function wavg(pairs){let s=0,w=0;for(const [v,k] of pairs)if(v!=null&&!isNaN(v)){s+=v*k;w+=k}return w?s/w:null}
@@ -835,8 +835,9 @@ const gh={
 };
 
 /* ===================== bank ===================== */
-// what is actually said: "(up)" = optional words that are said; "allows(permits)" and "subject/topic" = alternatives, the first is scored
-function spokenText(t){t=String(t||'');if(!/[()\/]/.test(t))return t;return t.replace(/(\S)\([^)]*\)/g,'$1').replace(/[()]/g,' ').replace(/([A-Za-z’']+)\/[A-Za-z’']+/g,'$1').replace(/\s+([?.,!])/g,'$1').replace(/\s+/g,' ').trim()}
+// what is actually said: anything in parentheses is NOT said (an alternative or a synonym example, e.g. "refrigerator (fridge)",
+// "the whole time (the entire time)"); words the teacher does say are written without parentheses. "subject/topic": the first is scored
+function spokenText(t){t=String(t||'');if(!/[()\/]/.test(t))return t;return t.replace(/\s*\([^)]*\)/g,'').replace(/[()]/g,' ').replace(/([A-Za-z’']+)\/[A-Za-z’']+/g,'$1').replace(/\s+([?.,!])/g,'$1').replace(/\s+/g,' ').trim()}
 // the item as scored (same id, spoken text)
 function sItem(it){if(!it)return it;const t=spokenText(it.text);return t===it.text?it:Object.assign({},it,{text:t})}
 function normalizeBank(j,source){
@@ -1089,6 +1090,10 @@ function harmScore(m,p,sr){const df=sr/SP.N,fmax=Math.min(3500,sr/2-p);let s=0,k
 // the recording's background level: 5th percentile of frame energies (a little above digital silence)
 function noiseFloor(r){const v=Array.from(r).filter(x=>x>1e-6).sort((a,b)=>a-b);return v.length?v[Math.floor(v.length*0.05)]:0}
 // quiet takes (phone mic without auto gain) are brought up to a normal level for analysis, Azure and playback
+// 4th-order Butterworth high-pass at 70 Hz (two biquads): wind and p/b puffs on the mic, not the voice (my lowest pitch ~85 Hz)
+function lowCut(pcm,sr=16000,fc=70){const o=Float32Array.from(pcm);for(const Q of [0.5412,1.3066]){const w0=2*Math.PI*fc/sr,c=Math.cos(w0),al=Math.sin(w0)/(2*Q),a0=1+al;
+    const b0=(1+c)/2/a0,b1=-(1+c)/a0,b2=(1+c)/2/a0,a1=-2*c/a0,a2=(1-al)/a0;let x1=0,x2=0,y1=0,y2=0;
+    for(let i=0;i<o.length;i++){const x=o[i],y=b0*x+b1*x1+b2*x2-a1*y1-a2*y2;x2=x1;x1=x;y2=y1;y1=y;o[i]=y}}return o}
 function normPcm(pcm,target=0.7,maxGain=16){let p=0;for(let i=0;i<pcm.length;i++){const a=Math.abs(pcm[i]);if(a>p)p=a}if(!(p>0))return pcm;const g=Math.min(maxGain,target/p);if(g<1.25)return pcm;const o=new Float32Array(pcm.length);for(let i=0;i<pcm.length;i++)o[i]=pcm[i]*g;return o}
 function trackPitch(x,sr){
   const frame=Math.round(sr*0.04),hop=Math.round(sr*0.01);
@@ -1276,10 +1281,15 @@ function makeHum(an){
 
 // my pitch movement vs the teacher's on one word — tolerant near the category edges, so a 2.0 vs 1.8 slope is not a "miss".
 // 0 = same movement, 1 = movement missing (flat), 2 = the opposite movement
+// a voice glides at most a couple of semitones per 10 ms; a jump of 8+ between close voiced frames is a tracking slip (octave)
+function pitchJump(st,a,b){let pv=NaN,pi=-9;for(let i=a;i<=b;i++){const v=st[i];if(isNaN(v))continue;if(!isNaN(pv)&&i-pi<=4&&Math.abs(v-pv)>=8)return true;pv=v;pi=i}return false}
 function shapeMiss(T,M,stressed){const sT=T.shape,hatM=M.peak-Math.max(M.startP,M.endP),hatT=T.peak-Math.max(T.startP,T.endP);
   // natural speakers vary a lot on small moves: the bar grows with the teacher's own movement
-  if(sT==='rise'){const s=T.slope,up=Math.max(M.slope,M.lift??M.slope);if(M.slope<=-Math.max(1.5,0.6*s)&&up<Math.max(1,0.25*s))return 2;return s>=3.5&&up<Math.max(0.5,0.25*s)?1:0}
-  if(sT==='fall'){const s=-T.slope,dn=Math.max(-M.slope,M.drop??-M.slope);if(M.slope>=Math.max(1.5,0.6*s)&&dn<Math.max(1,0.25*s))return 2;return s>=3.5&&dn<Math.max(0.5,0.25*s)?1:0}
+  if(sT==='rise'){const s=T.slope,up=Math.max(M.slope,M.lift??M.slope);if(up<Math.max(1,0.25*s)&&M.slope<=-Math.max(1.5,0.6*s))return s>=4&&M.slope<=-Math.max(2,0.6*s)?2:1;return s>=3.5&&up<Math.max(0.5,0.25*s)?1:0}
+  if(sT==='fall'){const s=-T.slope,dn=Math.max(-M.slope,M.drop??-M.slope);if(M.slope>=Math.max(1.5,0.6*s)&&dn<Math.max(1,0.25*s))return s>=4&&M.slope>=Math.max(2,0.6*s)?2:1;
+    // a sentence-final fall: landing as low as the teacher is what counts
+    if(T.endP!=null&&M.endP!=null&&M.endP<=T.endP+1.5&&M.slope<1)return 0;
+    return s>=3.5&&dn<Math.max(0.5,0.25*s)?1:0}
   if(sT==='hat')return stressed&&hatT>=3&&hatM<1?1:0;
   return 0}
 function scaleF(f,k){if(!f||k===1||f.voiced<3)return f;const g=Object.assign({},f,{startP:f.startP*k,endP:f.endP*k,peak:f.peak*k,level:f.level*k,slope:f.slope*k,low:f.low*k,lift:f.lift*k,drop:f.drop*k});
@@ -1344,6 +1354,8 @@ function compareWithTeacher(te,me,item,prof){
     const shapeHints=[];
     for(const w of words){
       if(!(w.te&&w.me&&w.te.voiced>=3&&w.me.voiced>=3))continue;
+      // (also when the pitch jumps ~an octave between neighbouring frames inside the word: a creaky end read at half or double pitch)
+      if(w.te.voiced<0.3*Math.max(w.tb-w.ta+1,Math.round((w.e-w.s)*100))||pitchJump(te.st,w.ta,w.tb)||pitchJump(me.st,w.ua,w.ub))continue;
       const meS=scaleF(w.me,kR);const sT=w.te.shape,sM=meS.shape;
       // judge the movement twice — on the whole word, and only on frames where both voices have pitch — and flag
       // only if both agree, so a few unvoiced frames at a word's edge can't turn "the same" into "different"
@@ -1352,10 +1364,10 @@ function compareWithTeacher(te,me,item,prof){
       const judge=st=>{if(!SHAPE_FIX[sT])return 0;const a=shapeMiss(w.te,meS,st);if(!a||!cT||!cM)return a;return cT.shape===sT?Math.min(a,shapeMiss(cT,cM,st)):0};
       w.shapeSev=w.judged?judge(true):0;const sev=w.judged?judge(w.stressT):0;
       if(sev){w.notes.push({sev,t:`선생님 ${ARROW[sT]} ${SHAPE_KO[sT]}, 나 ${ARROW[sM]} ${SHAPE_KO[sM]} → ${SHAPE_FIX[sT]}`});shapeHints.push({w,sev,sT,sM})}
-      const dl=meS.level-w.te.level;
+      const moving=sT==='hat'||sM==='hat'||Math.abs(w.te.slope)>=4;const dl=moving?meS.peak-w.te.peak:meS.level-w.te.level;
       // only a clear swap (teacher high where I am low, or the reverse) on a word that matters; ~an octave = tracking error
-      const swap=(w.te.level>=2.5&&meS.level<=-0.5)||(w.te.level<=-2.5&&meS.level>=0.5);
-      if(w.judged&&!w.func&&Math.abs(dl)<9&&(swap&&Math.abs(dl)>=3.5||Math.abs(dl)>=6)){const contRise=dl<0&&w.phraseEnd&&w.te.voiced>=5&&(sT==='rise'||(w.te.lift||0)>=4);
+      const lvT=moving?w.te.peak:w.te.level,lvM=moving?meS.peak:meS.level;const swap=(lvT>=2.5&&lvM<=-0.5)||(lvT<=-2.5&&lvM>=0.5);
+      if(w.judged&&!w.func&&Math.abs(dl)<9&&(swap&&Math.abs(dl)>=3.5||Math.abs(dl)>=6)){const contRise=dl<0&&w.phraseEnd&&w.te.voiced>=5&&sT==='rise';
         const t=contRise?((w.me.lift||0)>=2?'선생님은 이 끝을 크게 올려요 (말이 이어지는 느낌) → 끝을 더 높이 올려 주세요':'선생님은 이 끝을 올려요 (말이 이어지는 느낌) → 내리지 말고 끝을 올려 주세요'):dl<0?'선생님보다 많이 낮아요 → 더 높게':'선생님보다 많이 높아요 → 조금 낮게';
         w.lvNote=t;w.notes.push({sev:1,t});if(!shapeHints.find(h=>h.w===w))shapeHints.push({w,sev:1,level:dl,t})}
       const relT=w.te.dur/Math.max(0.3,te.dur),relM=w.me.dur/Math.max(0.3,me.dur);w.durRatio=relM/Math.max(1e-3,relT);
@@ -1659,7 +1671,7 @@ async function analyzeAttempt(blob,transcripts){
   const c=cur;if(!c)return;const item=sItem(c.item);let pcm16;
   try{pcm16=await blobToPcm16(blob)}catch(e){$('#rec-msg').textContent='녹음 파일을 읽지 못했어요. 다시 녹음해 주세요.';return}
   if(cur!==c)return;
-  {const n=normPcm(pcm16);if(n!==pcm16){pcm16=n;blob=wavBlob(n)}}
+  {pcm16=normPcm(lowCut(pcm16));blob=wavBlob(pcm16)}
   c.lastBlob=blob;$('#btn-me').disabled=false;
   const me=analyzeVoice(pcm16);
   if(!me.span||me.dur<0.3){$('#rec-msg').textContent='소리가 거의 안 잡혔어요. 폰 아래쪽 마이크를 가리지 않았는지, 블루투스 이어폰이 연결돼 있지 않은지 확인하고 다시 녹음해 주세요.';return}
@@ -2177,7 +2189,7 @@ async function tStop(){
   const c=tCap;if(!c)return;tCap=null;const b=$('#t-rec');b.textContent='● 말하기';b.classList.remove('on');$('#t-level').hidden=true;$('#t-msg').textContent='확인 중…';
   let blob=await c.stop();const T=tst&&tst.cur;if(!T)return;let pcm;
   try{pcm=await blobToPcm16(blob)}catch(e){$('#t-msg').textContent='녹음을 읽지 못했어요. 다시 말해 주세요.';return}
-  {const n=normPcm(pcm);if(n!==pcm){pcm=n;blob=wavBlob(n)}}
+  {pcm=normPcm(lowCut(pcm));blob=wavBlob(pcm)}
   const me=analyzeVoice(pcm);if(!me.span||me.dur<0.3){$('#t-msg').textContent='소리가 거의 안 잡혔어요. 다시 말해 주세요.';return}
   T.takes.push({blob,me});if(T.takes.length>5)T.takes.shift();T.sel=T.takes.length-1;renderTakes();
   $('#t-msg').textContent='녹음했어요. ▶로 들어 보고 마음에 들면 제출하고, 아니면 다시 녹음하세요.';
@@ -2315,7 +2327,7 @@ async function hwToggleRecord(){
 async function hwStopRecord(){
   const c=hwCap;if(!c)return;hwCap=null;const btn=$('#hw-rec');btn.textContent='● 녹음';btn.classList.remove('on');$('#hw-level').hidden=true;$('#hw-msg').textContent='저장 중…';
   const blob=await c.stop();let pcm16;
-  try{pcm16=normPcm(trimSilence(await blobToPcm16(blob)),0.89)}catch(e){$('#hw-msg').textContent='녹음을 읽지 못했어요. 다시 녹음해 주세요.';return}
+  try{pcm16=normPcm(trimSilence(lowCut(await blobToPcm16(blob))),0.89)}catch(e){$('#hw-msg').textContent='녹음을 읽지 못했어요. 다시 녹음해 주세요.';return}
   if(pcm16.length<16000*0.3){$('#hw-msg').textContent='소리가 거의 안 잡혔어요. 다시 녹음해 주세요.';return}
   const id=hw.ids[hw.idx];hw.takes[id]=pcm16;delete hw.wavs[id];hw.blob=null;hw.listBlob=null;
   await idb.set(hwKey(id),{pcm:pcm16.buffer,at:Date.now()});
