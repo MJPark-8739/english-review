@@ -789,7 +789,7 @@ const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 const median=a=>{if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y);return s[s.length>>1]};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const APP_VER='2.8';
+const APP_VER='2.9';
 function scrollTop0(){const sc=document.getElementById('scroller');if(sc)sc.scrollTop=0;window.scrollTo(0,0)}
 function toast(msg,ms=2600){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),ms)}
 function wavg(pairs){let s=0,w=0;for(const [v,k] of pairs)if(v!=null&&!isNaN(v)){s+=v*k;w+=k}return w?s/w:null}
@@ -1044,7 +1044,15 @@ class Capture{
       }
     }catch(e){}
   }
-  _tick(rms){const now=performance.now();if(rms>0.0005)this.levelSeen++;this.peak=Math.max(this.peak,rms);this.onlevel&&this.onlevel(rms);if(rms>0.02){this.speech=true;this.lastSpeech=now}if(this.speech&&now-this.lastSpeech>1300&&now-this.t0>1000)this._auto()}
+  // auto stop after ~1.5 s of real quiet. Thresholds follow this recording's own background and voice level:
+  // a phone mic without auto gain records quietly, and a fixed level (0.02) let only stressed syllables count as speech,
+  // so a normal gap between them stopped the recording mid-sentence.
+  _tick(rms){const now=performance.now();if(rms>0.0005)this.levelSeen++;this.peak=Math.max(this.peak,rms);this.onlevel&&this.onlevel(rms);
+    this.floor=this.floor==null?rms:(rms<this.floor?rms:this.floor*1.01);
+    (this.hist=this.hist||[]).push(rms);if(this.hist.length>3)this.hist.shift();this.vpk=Math.max(this.vpk||0,Math.min(...this.hist)); // a one-tick click is not the voice level
+    const fl=Math.max(this.floor,0.0003),on=Math.max(fl*4,this.vpk*0.18,0.003),soft=Math.max(fl*2.2,this.vpk*0.06,0.0015);
+    if(rms>on){this.speech=true;this.lastSpeech=now}else if(this.speech&&rms>soft)this.lastSpeech=now;
+    if(this.speech&&now-this.lastSpeech>1500&&now-this.t0>1000)this._auto()}
   _auto(){const f=this.onauto;this.onauto=null;if(f)f()}
   get meterWorks(){return this.levelSeen>3}
   stop(){return new Promise(res=>{
