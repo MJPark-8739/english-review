@@ -44,7 +44,8 @@
 }
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-ui);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+html{overflow:hidden}
+body{display:flex;flex-direction:column;overflow:hidden;height:100%;height:100dvh;margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-ui);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit}
 input,select,textarea{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%;max-width:100%}
 input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--teacher);outline-offset:1px}
@@ -66,7 +67,8 @@ p{margin:0}
 .status.ok i{background:var(--good)}
 .status.bad i{background:var(--bad)}
 
-main{padding:0 max(16px,env(safe-area-inset-right,0px)) calc(var(--tab-h) + 24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));max-width:720px;margin:0 auto}
+#scroller{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
+main{padding:0 max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));max-width:720px;margin:0 auto}
 .view{display:flex;flex-direction:column;gap:14px}
 
 .card{background:var(--surface);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
@@ -114,7 +116,7 @@ a.btn{color:inherit;text-decoration:none}
 .banner.info{background:var(--teacher-soft)} .banner.info b{color:var(--teacher)}
 .banner.bad{background:var(--bad-soft)} .banner.bad b{color:var(--bad)}
 
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px max(10px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));height:calc(var(--tab-h) + env(safe-area-inset-bottom,0px))}
+.tabbar{position:relative;flex:none;z-index:6;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px max(10px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));height:calc(var(--tab-h) + env(safe-area-inset-bottom,0px))}
 .tabbar button{flex:1;border:0;background:none;color:var(--muted);font-size:11px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;cursor:pointer;border-radius:10px}
 .tabbar button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tabbar button.active{color:var(--fg)}
@@ -329,6 +331,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;back
 </style>
 </head>
 <body>
+<div id="scroller">
 <header class="topbar">
   <div class="brand"><span class="mark" aria-hidden="true"></span><span>베어쌤 복습</span></div>
   <div class="status" id="status"><i></i><span id="status-text">불러오는 중</span></div>
@@ -763,6 +766,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;back
     <p class="small muted">베어쌤 복습 <span id="app-ver"></span> · 홈 화면에 추가하면 앱처럼 쓸 수 있어요.</p>
   </section>
 </main>
+</div>
 
 <nav class="tabbar" aria-label="메뉴">
   <button data-view="today" class="active"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>오늘</button>
@@ -785,7 +789,8 @@ const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 const median=a=>{if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y);return s[s.length>>1]};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const APP_VER='2.6';
+const APP_VER='2.7';
+function scrollTop0(){const sc=document.getElementById('scroller');if(sc)sc.scrollTop=0;window.scrollTo(0,0)}
 function toast(msg,ms=2600){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),ms)}
 function wavg(pairs){let s=0,w=0;for(const [v,k] of pairs)if(v!=null&&!isNaN(v)){s+=v*k;w+=k}return w?s/w:null}
 const IS_IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -1592,11 +1597,11 @@ function startChunk(i,j){
   base.picking=false;base.pickA=base.pickB=null;
   cur={item,teacher,profile:null,attempts:[],best:null,grade:null,gradeManual:true,hidden:false,current:null,sel:null,lastBlob:null,base,picking:false};
   cur.profile=teacherProfile(teacher.an,words,item.text);
-  paintCard();$('#result').hidden=true;window.scrollTo(0,0);
+  paintCard();$('#result').hidden=true;scrollTop0();
 }
 function exitChunk(){
   if(!cur||!cur.base)return;stopAllAudio();if(cap){const c=cap;cap=null;c.stop()}
-  cur=cur.base;paintCard();if(cur.current)renderResult(cur.current);else $('#result').hidden=true;window.scrollTo(0,0);
+  cur=cur.base;paintCard();if(cur.current)renderResult(cur.current);else $('#result').hidden=true;scrollTop0();
 }
 function playHum(){
   if(!cur||!cur.teacher||!cur.teacher.an)return;const b=$('#btn-hum');if(player.busy){player.stop();return}
@@ -1907,7 +1912,7 @@ function stopCaptures(){
 function showView(v){
   state.view=v;$$('.view').forEach(s=>s.hidden=true);$('#view-'+v).hidden=false;
   $$('.tabbar button').forEach(b=>b.classList.toggle('active',b.dataset.view===v||(['practice','summary','homework','test','testsum'].includes(v)&&b.dataset.view==='today')));
-  window.scrollTo(0,0);stopAllAudio();
+  scrollTop0();stopAllAudio();
   if(v!=='practice'&&(cap||capT))stopCaptures();
   if(v!=='test'&&tCap){const c=tCap;tCap=null;try{c.stop()}catch(e){}}
   if(v!=='homework'&&hwCap)stopCaptures();
