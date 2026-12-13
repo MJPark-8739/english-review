@@ -328,6 +328,72 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;back
 .summary-list .s{display:flex;justify-content:space-between;gap:10px;font-size:14px;align-items:center}
 .summary-list .s .en{font-family:var(--font-en);font-weight:700;min-width:0;flex:1}
 @media (max-width:380px){ .controls{grid-template-columns:1fr 1fr 1fr} .grid2{grid-template-columns:1fr} }
+/* dialogue role play: chat bubbles, teacher left (blue), me right (orange); controls stay at the bottom of the screen */
+.dlg-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+#dlg-today .dlg-row:first-child,#dlg-all .dlg-row:first-child,#dlg-all h3+.dlg-row{border-top:0}
+.dlg-row .pt{flex:1;min-width:0;cursor:pointer}
+.dlg-row .pn{font-weight:700;font-size:14px;line-height:1.4}
+.dlg-row .ps{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.45}
+.dlg-row .btn{flex:none}
+.dlg-roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:12px 0}
+.dlg-role{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px;font:inherit;color:inherit}
+.dlg-role.sel{border-color:var(--me);box-shadow:inset 0 0 0 1px var(--me);background:var(--me-soft)}
+.dlg-role b{font-size:15px}
+.dlg-role span{font-size:12px;color:var(--muted);line-height:1.45}
+.dlg-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dlg-script-card{margin-top:10px}
+.dlg-script-card>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}
+.dlg-script-card>summary::-webkit-details-marker{display:none}
+.dlg-script{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.dlg-script .ln{display:grid;grid-template-columns:2.6em 1fr;gap:8px;font-size:14px;line-height:1.45}
+.dlg-script .ln .r{font-weight:700;color:var(--teacher)}
+.dlg-script .ln.mine .r{color:var(--me)}
+.dlg-script .ln .e{font-family:var(--font-en)}
+.dlg-script .ln .k{font-size:12px;color:var(--muted)}
+.dlg-meta{margin:8px 0 2px;line-height:1.6}
+.me-c{color:var(--me)}
+.dlg-chat{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.dl-row{display:flex;flex-direction:column;max-width:90%;scroll-margin-bottom:150px;scroll-margin-top:70px}
+.dl-row.te{align-self:flex-start}
+.dl-row.me{align-self:flex-end;align-items:flex-end}
+.dl-who{font-size:11px;color:var(--muted);margin:0 8px 3px;font-weight:700}
+.dl-bub{border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow);min-width:120px}
+.dl-row.te .dl-bub{background:var(--teacher-soft);border-top-left-radius:6px}
+.dl-row.me .dl-bub{background:var(--me-soft);border-top-right-radius:6px}
+.dl-row.cur .dl-bub{box-shadow:0 0 0 2px var(--fg),var(--shadow)}
+.dl-en{font-family:var(--font-en);font-size:18px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.dl-row:not(.cur) .dl-en{font-size:16px;font-weight:500}
+.dl-en .w{border-radius:4px}
+.dl-en .w.ok{color:var(--good)}
+.dl-en .w.warn{color:var(--warn);text-decoration:underline wavy;text-underline-offset:4px}
+.dl-en .w.bad{color:var(--bad);text-decoration:underline;text-underline-offset:4px}
+.dl-ko{font-size:13px;color:var(--muted);line-height:1.5}
+.dl-ko.big{font-size:16px;color:var(--fg);font-weight:700}
+.dl-mk{font-family:var(--font-en);font-size:13px;color:var(--teacher);letter-spacing:.02em;line-height:1.5}
+.dl-hide{font-size:14px;color:var(--muted)}
+.dl-row.me .dl-hide{color:var(--me);font-weight:700}
+.dl-tip{font-size:13px;line-height:1.5}
+.dl-sc{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);line-height:1.5}
+.dl-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dl-acts .btn{min-height:34px;padding:5px 10px;font-size:13px;background:var(--surface);border-color:transparent}
+.dl-lv{font-size:11px;color:var(--muted)}
+.dl-grade{display:flex;gap:6px;flex-wrap:wrap}
+.dl-grade button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--fg)}
+.dl-grade button.sel{background:var(--fg);color:var(--surface);border-color:var(--fg)}
+.dl-grade button:disabled{cursor:default}
+.dl-bub .t-hint{font-size:16px}
+.dl-bub .t-take-list{min-width:200px}
+.dl-bub .t-take{padding:6px 8px}
+.dl-bub .t-take .btn{min-height:32px;padding:4px 10px}
+.dlg-foot{position:sticky;bottom:0;background:var(--bg);padding:6px 0 8px;z-index:2;box-shadow:0 -8px 12px -10px rgba(20,30,50,.25)}
+.dlg-ctl{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.dlg-ctl .btn{padding-inline:8px;font-size:14px;white-space:nowrap}
+.dlg-end-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dl-d-text{font-family:var(--font-en);font-size:17px;font-weight:700;margin:0 0 4px}
+#dlg-detail{margin-top:10px}
+.bank-btns{display:flex;flex-direction:column;gap:6px;flex:none}
+.hw-ctx{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+.hw-ctx b{color:var(--teacher)}
 </style>
 </head>
 <body>
@@ -365,6 +431,12 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;back
       </div>
       <button class="btn primary wide" id="btn-test">시험 시작</button>
       <p class="small muted" id="test-last" style="margin:8px 0 0"></p>
+    </div>
+    <div class="card" id="dlg-card" hidden>
+      <div class="card-head"><h2>대화 연습</h2><span class="muted small" id="dlg-today-n"></span></div>
+      <p class="small muted" style="margin:0 0 4px">역할 하나를 맡아 선생님 녹음과 주고받아요. 대화 속 문장은 '오늘의 연습' 대신 여기서 대화째 연습해요.</p>
+      <div id="dlg-today"></div>
+      <button class="btn small ghost" id="btn-dlg-all" style="margin-top:8px;width:100%">대화 전체 보기</button>
     </div>
     <div class="card" id="prio-card">
       <div class="card-head"><h2>우선순위별 랜덤 연습</h2></div>
@@ -503,6 +575,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;back
     </div>
     <div class="sentence-card">
       <div class="meta"><span class="chip t3">숙제 녹음</span><span id="hw-label"></span></div>
+      <p class="hw-ctx" id="hw-ctx" hidden></p>
       <p class="sentence" id="hw-text"></p>
       <p class="ko" id="hw-ko"></p>
       <p class="note" id="hw-note" hidden></p>
@@ -526,6 +599,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;back
       <div class="card-head"><h3>제출 파일</h3><span class="muted small" id="hw-file-info"></span></div>
       <p class="small muted">녹음한 문장만 목록 순서대로 0.7초 간격으로 이어 붙여 mp3 한 파일로 만들고, 같은 순서의 문장 목록 파일(각 문장이 녹음에서 시작하는 시각 포함)을 함께 만들어요. 안 한 문장과 뺀 문장은 건너뛰어요.</p>
       <div class="row" style="margin-top:10px;align-items:center"><span class="small muted">목록 형식</span><div class="chips" id="hw-fmt"></div></div>
+      <div class="row" id="hw-dlg-row" style="margin-top:8px;align-items:center" hidden><span class="small muted">대화</span><div class="chips" id="hw-dlg-opt"></div></div>
       <div class="row" style="margin-top:10px">
         <button class="btn" id="hw-build">파일 만들기</button>
         <button class="btn primary" id="hw-share" hidden>선생님께 공유 (녹음+목록)</button>
@@ -538,6 +612,78 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;back
       <div class="row" style="margin-top:10px">
         <button class="btn small ghost" id="hw-clear" style="color:var(--bad)">이 숙제 녹음 지우기</button>
       </div>
+    </div>
+  </section>
+
+  <!-- DIALOGUE (role play) -->
+  <section id="view-dlg" class="view" hidden>
+    <div id="dlg-list" hidden>
+      <div class="prac-head"><button class="btn small ghost" id="dlg-list-exit">닫기</button><h2 style="flex:1">대화 연습</h2></div>
+      <div class="card" style="margin-top:10px">
+        <p class="small muted" style="margin:0 0 4px">역할 하나를 맡으면 나머지 역할은 선생님 녹음이 말해요. 이름을 누르면 역할·방식을 고르고 대본을 볼 수 있어요.</p>
+        <div id="dlg-all"></div>
+      </div>
+    </div>
+    <div id="dlg-pick" hidden>
+      <div class="prac-head"><button class="btn small ghost" id="dlg-pick-exit">닫기</button><span class="small muted" id="dlg-pick-meta" style="flex:1;text-align:right"></span></div>
+      <div class="card" style="margin-top:10px">
+        <h2 id="dlg-pick-name"></h2>
+        <div class="dlg-roles" id="dlg-roles"></div>
+        <div class="dlg-modes" id="dlg-modes">
+          <button class="btn primary" data-m="p">연습</button>
+          <button class="btn" data-m="t">시험</button>
+          <button class="btn" data-m="s">따라 말하기</button>
+          <button class="btn" data-m="h">숙제 녹음</button>
+        </div>
+        <div class="chips" id="dlg-opts" style="margin-top:10px"></div>
+        <p class="small muted" id="dlg-mode-help" style="margin:10px 0 0;line-height:1.6"></p>
+      </div>
+      <details class="card dlg-script-card">
+        <summary><h3 style="flex:1">대본 보기</h3><span class="small muted" id="dlg-script-n"></span></summary>
+        <div class="dlg-script" id="dlg-script"></div>
+      </details>
+    </div>
+    <div id="dlg-run" hidden>
+      <div class="prac-head">
+        <button class="btn small ghost" id="dlg-exit">닫기</button>
+        <div class="bar"><i id="dlg-bar" class="me"></i></div>
+        <span class="small muted num" id="dlg-count">1/1</span>
+      </div>
+      <div class="small muted dlg-meta" id="dlg-run-meta"></div>
+      <div class="dlg-chat" id="dlg-chat"></div>
+      <div class="dlg-foot">
+        <div class="rec-status"><span id="dlg-msg"></span><div class="level" id="dlg-level" hidden><i></i></div></div>
+        <div class="dlg-ctl" id="dlg-ctl"></div>
+      </div>
+      <div id="dlg-run-detail-host">
+        <div class="card" id="dlg-detail" hidden>
+          <div class="card-head"><h3>자세히</h3><button class="btn small ghost" id="dlg-detail-close">닫기</button></div>
+          <p class="dl-d-text" id="dlg-d-text"></p>
+          <div id="dlg-d-parts" style="margin:4px 0 10px"></div>
+          <div class="legend"><span><i style="background:var(--teacher)"></i>선생님</span><span><i style="background:var(--me)"></i>나</span><span>↗ 올림 · ↘ 내림 · → 평평</span><span><u>밑줄</u> = 선생님 강조</span></div>
+          <div class="wchips" id="dlg-wchips"></div>
+          <div class="word-detail" id="dlg-word-detail" hidden></div>
+          <div class="pchk" id="dlg-pchk" hidden><div class="pchk-h">선생님 포인트 확인</div><ul class="plist" id="dlg-pchk-list"></ul></div>
+          <ul class="hints" id="dlg-hints"></ul>
+          <button class="btn small ghost" id="dlg-report" style="margin-top:6px">채점이 이상해요 → 검토 요청</button>
+          <div class="report-box" id="dlg-report-box" hidden>
+            <textarea id="dlg-report-note" rows="2" placeholder="어디가 이상한지 짧게 (선택)"></textarea>
+            <div class="row" style="margin-top:6px"><button class="btn small primary" id="dlg-report-send">보내기</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="dlg-end" hidden>
+      <div class="card">
+        <h2 id="dlg-end-h"></h2>
+        <div id="dlg-end-sum"></div>
+        <div class="dlg-end-btns" id="dlg-end-btns"></div>
+      </div>
+      <div class="card">
+        <h3>대화 다시 보기</h3>
+        <div class="dlg-chat" id="dlg-end-chat"></div>
+      </div>
+      <div id="dlg-end-detail-host"></div>
     </div>
   </section>
 
@@ -789,13 +935,13 @@ const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 const median=a=>{if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y);return s[s.length>>1]};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const APP_VER='3.0';
+const APP_VER='3.1';
 function scrollTop0(){const sc=document.getElementById('scroller');if(sc)sc.scrollTop=0;window.scrollTo(0,0)}
 function toast(msg,ms=2600){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),ms)}
 function wavg(pairs){let s=0,w=0;for(const [v,k] of pairs)if(v!=null&&!isNaN(v)){s+=v*k;w+=k}return w?s/w:null}
 const IS_IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const LS={exportLog:'bear.exportlog.v1',tries:'bear.tries.v1',fbDone:'bear.fbdone.v1',recall:'bear.recall.v1',exported:'bear.exported.v1',progress:'bear.progress.v1',settings:'bear.settings.v1',log:'bear.log.v1',local:'bear.localItems.v1',sync:'bear.sync.v1',bankCache:'bear.bankCache.v1'};
+const LS={dlg:'bear.dlg.v1',exportLog:'bear.exportlog.v1',tries:'bear.tries.v1',fbDone:'bear.fbdone.v1',recall:'bear.recall.v1',exported:'bear.exported.v1',progress:'bear.progress.v1',settings:'bear.settings.v1',log:'bear.log.v1',local:'bear.localItems.v1',sync:'bear.sync.v1',bankCache:'bear.bankCache.v1'};
 const idb={
   open(){return new Promise((res,rej)=>{try{const r=indexedDB.open('bear',1);r.onupgradeneeded=()=>{const db=r.result;if(!db.objectStoreNames.contains('clips'))db.createObjectStore('clips')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})},
   async get(k){try{const db=await this.open();return await new Promise((res,rej)=>{const t=db.transaction('clips').objectStore('clips').get(k);t.onsuccess=()=>res(t.result);t.onerror=()=>rej(t.error)})}catch(e){return undefined}},
@@ -813,10 +959,12 @@ const DEMO_BANK={version:1,demo:true,items:[
   {id:'demo-03',text:'That totally slipped my mind.',ko:'그거 완전히 깜빡했어요.',tier:1,source:'데모',lesson:todayStr(),kind:'sentence'},
   {id:'demo-d1',text:'Hey, do you have a minute?',ko:'저기, 잠깐 시간 있어요?',tier:1,source:'데모',lesson:todayStr(),kind:'dialogue',group:'demo-dlg',role:'A',seq:1},
   {id:'demo-d2',text:"Sure, what's up?",ko:'그럼요, 무슨 일이에요?',tier:1,source:'데모',lesson:todayStr(),kind:'dialogue',group:'demo-dlg',role:'B',seq:2},
+  {id:'demo-d3',text:'I wanted to ask about the schedule for next week.',ko:'다음 주 일정에 대해 여쭤보고 싶었어요.',tier:1,source:'데모',lesson:todayStr(),kind:'dialogue',group:'demo-dlg',role:'A',seq:3},
+  {id:'demo-d4',text:"Of course. Let's talk after lunch.",ko:'물론이죠. 점심 먹고 얘기해요.',tier:1,source:'데모',lesson:todayStr(),kind:'dialogue',group:'demo-dlg',role:'B',seq:4},
   {id:'demo-04',text:"I'm on the fence about it.",ko:'아직 결정을 못 했어요.',tier:2,source:'데모',lesson:'2026-08-13',kind:'sentence'}
 ]};
 const DEFAULTS={testN:10,testSrc:'hw',randN:10,randF:'all',hwFmt:'docx',dailyTarget:20,newPerDay:6,weekShare:70,strugglePct:25,targetDate:addDays(todayStr(),150),showKo:true,hideText:false,showMelody:true,melodyOpen:true,ttsRate:0.95,asrMode:'device',asrConsent:false,azureKey:'',azureRegion:'koreacentral',ghOwner:'MJPark-8739',ghRepo:'english-review-data',ghBranch:'main',ghToken:''};
-const state={exportLog:store.get(LS.exportLog,{}),tries:store.get(LS.tries,{}),fbDone:store.get(LS.fbDone,{}),recall:store.get(LS.recall,{}),exported:store.get(LS.exported,{}),bank:{items:[],byId:{},tiers:DEFAULT_TIERS,demo:true,source:'demo'},progress:store.get(LS.progress,{}),log:store.get(LS.log,[]),localItems:store.get(LS.local,[]),settings:Object.assign({},DEFAULTS,store.get(LS.settings,{})),session:null,view:'today',bankPage:1};
+const state={dlg:store.get(LS.dlg,{}),exportLog:store.get(LS.exportLog,{}),tries:store.get(LS.tries,{}),fbDone:store.get(LS.fbDone,{}),recall:store.get(LS.recall,{}),exported:store.get(LS.exported,{}),bank:{items:[],byId:{},tiers:DEFAULT_TIERS,demo:true,source:'demo'},progress:store.get(LS.progress,{}),log:store.get(LS.log,[]),localItems:store.get(LS.local,[]),settings:Object.assign({},DEFAULTS,store.get(LS.settings,{})),session:null,view:'today',bankPage:1};
 if(IS_IOS&&state.settings.asrMode==='browser')state.settings.asrMode='device';
 function saveProgress(){store.set(LS.progress,state.progress);store.set(LS.log,state.log.slice(-3000))}
 function saveSettings(){store.set(LS.settings,state.settings)}
@@ -918,7 +1066,7 @@ function sortNew(a,b){if(a.tier!==b.tier)return a.tier-b.tier;if(a.tier<=3&&a.le
 function expandGroup(item,pool,taken){if(!item.group)return[item];const g=pool.filter(x=>x.group===item.group&&!taken.has(x.id)).sort((a,b)=>(a.seq||0)-(b.seq||0));return g.length?g:[item]}
 function buildSession(){
   const s=state.settings,N=Math.max(3,s.dailyTarget|0),today=todayStr();
-  const items=state.bank.items,taken=new Set(),queue=[];
+  const items=state.bank.items.filter(i=>!inDlg(i)),taken=new Set(),queue=[];
   const push=it=>{if(!taken.has(it.id)&&queue.length<N){taken.add(it.id);queue.push(it.id);return true}return false};
   const overdue=i=>{const p=P(i.id);return p&&p.due&&p.due<=today};
   const isNew=i=>!P(i.id);
@@ -1018,13 +1166,14 @@ function speak(text,onend){
 }
 function pickMime(){if(!('MediaRecorder' in window))return null;for(const t of ['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus']){try{if(MediaRecorder.isTypeSupported(t))return t}catch(e){}}return ''}
 class Capture{
-  constructor(){this.onlevel=null;this.onauto=null;this.levelSeen=0;this.peak=0}
+  constructor(opt){this.onlevel=null;this.onauto=null;this.levelSeen=0;this.peak=0;this.shared=opt&&opt.ctx||null}
   async start(){
     setSession('play-and-record');
     // the meter context is created inside the tap so iPhone lets it run
-    try{const AC=window.AudioContext||window.webkitAudioContext;this.ctx=new AC();if(this.ctx.state!=='running'&&this.ctx.resume)this.ctx.resume().catch(()=>{})}catch(e){this.ctx=null}
+    if(this.shared&&this.shared.state!=='closed'){this.ctx=this.shared;this.own=false;try{if(this.ctx.state!=='running'&&this.ctx.resume)this.ctx.resume().catch(()=>{})}catch(e){}}
+    else{this.own=true;try{const AC=window.AudioContext||window.webkitAudioContext;this.ctx=new AC();if(this.ctx.state!=='running'&&this.ctx.resume)this.ctx.resume().catch(()=>{})}catch(e){this.ctx=null}}
     try{this.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}})}
-    catch(e){try{this.ctx&&this.ctx.close()}catch(_){}setSession('auto');throw e}
+    catch(e){try{this.own&&this.ctx&&this.ctx.close()}catch(_){}setSession('auto');throw e}
     const mime=pickMime();this.chunks=[];this.t0=performance.now();this.speech=false;this.lastSpeech=0;
     if(mime!==null){try{this.mr=mime?new MediaRecorder(this.stream,{mimeType:mime}):new MediaRecorder(this.stream)}catch(e){this.mr=new MediaRecorder(this.stream)}this.mr.ondataavailable=e=>{if(e.data&&e.data.size)this.chunks.push(e.data)};this.mr.start()}
     this._meter(mime===null);
@@ -1034,13 +1183,13 @@ class Capture{
     if(!this.ctx)return;
     try{
       if(this.ctx.state!=='running'&&this.ctx.resume)this.ctx.resume().catch(()=>{});
-      const src=this.ctx.createMediaStreamSource(this.stream);const g=this.ctx.createGain();g.gain.value=0;g.connect(this.ctx.destination);
+      const src=this.ctx.createMediaStreamSource(this.stream);const g=this.ctx.createGain();this.src=src;this.g=g;g.gain.value=0;g.connect(this.ctx.destination);
       if(capturePcm){
         this.sr=this.ctx.sampleRate;this.pcmChunks=[];const node=this.ctx.createScriptProcessor(4096,1,1);
         node.onaudioprocess=e=>{const d=e.inputBuffer.getChannelData(0);this.pcmChunks.push(new Float32Array(d));let s=0;for(let i=0;i<d.length;i++)s+=d[i]*d[i];this._tick(Math.sqrt(s/d.length))};
         src.connect(node);node.connect(g);this.node=node;
       }else{
-        const an=this.ctx.createAnalyser();an.fftSize=2048;src.connect(an);an.connect(g);const buf=new Float32Array(an.fftSize),bb=new Uint8Array(an.fftSize);
+        const an=this.ctx.createAnalyser();this.an=an;an.fftSize=2048;src.connect(an);an.connect(g);const buf=new Float32Array(an.fftSize),bb=new Uint8Array(an.fftSize);
         this.meterT=setInterval(()=>{if(an.getFloatTimeDomainData)an.getFloatTimeDomainData(buf);else{an.getByteTimeDomainData(bb);for(let i=0;i<bb.length;i++)buf[i]=(bb[i]-128)/128}let s=0;for(let i=0;i<buf.length;i++)s+=buf[i]*buf[i];this._tick(Math.sqrt(s/buf.length))},60);
       }
     }catch(e){}
@@ -1058,7 +1207,7 @@ class Capture{
   get meterWorks(){return this.levelSeen>3}
   stop(){return new Promise(res=>{
     clearInterval(this.meterT);clearTimeout(this.maxT);this.onauto=null;
-    const finish=blob=>{try{this.stream&&this.stream.getTracks().forEach(t=>t.stop())}catch(e){}try{if(this.node){this.node.onaudioprocess=null;this.node.disconnect()}}catch(e){}try{this.ctx&&this.ctx.close&&this.ctx.close()}catch(e){}setSession('auto');res(blob)};
+    const finish=blob=>{try{this.stream&&this.stream.getTracks().forEach(t=>t.stop())}catch(e){}try{if(this.node){this.node.onaudioprocess=null;this.node.disconnect()}}catch(e){}try{if(this.own){this.ctx&&this.ctx.close&&this.ctx.close()}else{this.src&&this.src.disconnect();this.g&&this.g.disconnect();this.an&&this.an.disconnect()}}catch(e){}setSession('auto');res(blob)};
     if(this.mr){const mk=()=>new Blob(this.chunks,{type:this.mr.mimeType||'audio/mp4'});if(this.mr.state==='inactive'){finish(mk());return}this.mr.onstop=()=>finish(mk());try{this.mr.stop()}catch(e){finish(mk())}}
     else{let n=0;for(const c of this.pcmChunks||[])n+=c.length;const out=new Float32Array(n);let o=0;for(const c of this.pcmChunks||[]){out.set(c,o);o+=c.length}finish(wavBlob(resample(out,this.sr||48000)))}
   })}
@@ -1707,17 +1856,20 @@ function logTry(att){try{const id=att.item&&att.item.id;if(!id||!att.view||att.v
   const rec={t:new Date(att.id).toISOString(),a:att.id,o:Math.round(v.overall),p:Object.fromEntries(v.parts.filter(x=>x[1]!=null).map(x=>[x[0],Math.round(x[1])])),w:weak,f:flags,k:String(id).includes('#')?'chunk':att.noTake?'test':'practice'};
   const L=(state.tries[base]||[]).filter(x=>x.a!==att.id);L.push(rec);state.tries[base]=L.slice(-10);store.set(LS.tries,state.tries)}catch(e){}}
 function u8b64(u){let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}
-function reportData(att){const v=att.view||{},c=att.cmp;const r1=x=>x==null||isNaN(x)?null:Math.round(x*100)/100;const f=x=>x?{sh:x.shape,sl:r1(x.slope),lv:r1(x.level),pk:r1(x.peak),st:r1(x.startP),en:r1(x.endP),v:x.voiced}:null;
-  return{app:APP_VER,id:att.item.id,text:att.item.text,at:new Date(att.id).toISOString(),note:($('#report-note').value||'').trim(),chunk:!!(cur&&cur.base),
+function reportData(att,note,chunk){const v=att.view||{},c=att.cmp;const r1=x=>x==null||isNaN(x)?null:Math.round(x*100)/100;const f=x=>x?{sh:x.shape,sl:r1(x.slope),lv:r1(x.level),pk:r1(x.peak),st:r1(x.startP),en:r1(x.endP),v:x.voiced}:null;
+  return{app:APP_VER,id:att.item.id,text:att.item.text,at:new Date(att.id).toISOString(),note:note||'',chunk:!!chunk,
     overall:v.overall,parts:v.parts,toks:(v.toks||[]).map(t=>({t:t.text,s:t.status,ps:t.ps||null,n:t.notes})),hints:(v.hints||[]).map(h=>h.t),
     cmp:c?{r:r1(c.r),rangeRatio:r1(c.rangeRatio),speed:r1(c.speed),into:c.into,rhythm:c.rhythm,stress:c.stress,words:c.words.map(w=>({w:w.w,g:w.g,s:w.s,e:w.e,judged:!!w.judged,end:!!w.phraseEnd,stressT:w.stressT,promT:r1(w.promT),promM:r1(w.promM),te:f(w.te),me:f(w.me),notes:w.notes.map(n=>n.sev+':'+n.t)}))}:null,
     azure:att.azure||null,asr:att.asr?{transcript:att.asr.transcript||null,accuracy:att.asr.accuracy}:null,ua:navigator.userAgent}}
+async function postReport(att,note,chunk){if(!gh.ready())throw new Error('설정에서 GitHub 동기화를 먼저 연결해 주세요');const d=new Date(att.id),hh=[d.getHours(),d.getMinutes(),d.getSeconds()].map(x=>String(x).padStart(2,'0')).join('');
+  const path=`review/${todayStr()}/${String(att.item.id).replace('#','~').replace(/[^A-Za-z0-9_~-]/g,'_')}-${hh}`;
+  await gh.putB64(path+'.wav',u8b64(new Uint8Array(toWav(att.me.pcm))),'review audio '+att.item.id);
+  await gh.putText(path+'.json',JSON.stringify(reportData(att,note,chunk),null,1),null,'review '+att.item.id)}
 async function sendReport(){const att=cur&&cur.current;if(!att||!att.me||!att.me.pcm)return;if(!gh.ready()){toast('설정에서 GitHub 동기화를 먼저 연결해 주세요');return}
   const btn=$('#report-send');btn.disabled=true;btn.textContent='보내는 중…';
   try{const d=new Date(att.id),hh=[d.getHours(),d.getMinutes(),d.getSeconds()].map(x=>String(x).padStart(2,'0')).join('');
     const path=`review/${todayStr()}/${String(att.item.id).replace('#','~').replace(/[^A-Za-z0-9_~-]/g,'_')}-${hh}`;
-    await gh.putB64(path+'.wav',u8b64(new Uint8Array(toWav(att.me.pcm))),'review audio '+att.item.id);
-    await gh.putText(path+'.json',JSON.stringify(reportData(att),null,1),null,'review '+att.item.id);
+    await postReport(att,($('#report-note').value||'').trim(),!!(cur&&cur.base));
     $('#report-box').hidden=true;const b=$('#btn-report');b.textContent='검토 요청 보냄 ✓';b.disabled=true;toast('검토 요청을 보냈어요')}
   catch(e){toast('보내지 못했어요: '+e.message,4000)}finally{btn.disabled=false;btn.textContent='보내기'}}
 function renderHist(att){const el=$('#hist');if(!el)return;const id=String(att.item.id).split('#')[0];const L=(state.tries[id]||[]).filter(x=>x.k!=='chunk');if(L.length<2){el.hidden=true;return}
@@ -1910,16 +2062,17 @@ function mergeProgress(local,remote){
   const exportLog={};for(const src of [remote.exportLog||{},local.exportLog||{}])for(const [id,a] of Object.entries(src))exportLog[id]=[...new Set([...(exportLog[id]||[]),...(a||[])])].sort().slice(-20);
   for(const [id,d] of Object.entries(exported))if(!(exportLog[id]||[]).includes(d))exportLog[id]=[...(exportLog[id]||[]),d].sort().slice(-20);
   const tries={};for(const src of [remote.tries||{},local.tries||{}])for(const [id,a] of Object.entries(src)){const m=new Map((tries[id]||[]).map(x=>[x.t,x]));for(const x of a||[])m.set(x.t,x);tries[id]=[...m.values()].sort((x,y)=>x.t<y.t?-1:1).slice(-10)}
-  return{progress,log:log.slice(-3000),localItems:Object.values(li),recall,exported,exportLog,fbDone,tries};
+  const dlgR=Object.assign({},remote.dlg||{});for(const [k,x] of Object.entries(local.dlg||{})){const q=dlgR[k];if(!q||(x.last||'')>(q.last||''))dlgR[k]=x}
+  return{progress,log:log.slice(-3000),localItems:Object.values(li),recall,exported,exportLog,fbDone,tries,dlg:dlgR};
 }
 let syncing=false;
 async function syncIfReady(silent){
   if(!gh.ready()||syncing)return;syncing=true;const el=$('#sync-state');el.textContent='동기화 중…';
   try{
     const remote=await gh.getText('progress.json');let rj={};if(remote){try{rj=JSON.parse(remote.text)}catch(e){rj={}}}
-    const merged=mergeProgress({progress:state.progress,log:state.log,localItems:state.localItems,recall:state.recall,exported:state.exported,exportLog:state.exportLog,fbDone:state.fbDone,tries:state.tries},rj);state.fbDone=merged.fbDone;state.exportLog=merged.exportLog;store.set(LS.exportLog,state.exportLog);hwCache.v++;store.set(LS.fbDone,state.fbDone);state.tries=merged.tries;store.set(LS.tries,state.tries);
+    const merged=mergeProgress({progress:state.progress,log:state.log,localItems:state.localItems,recall:state.recall,exported:state.exported,exportLog:state.exportLog,fbDone:state.fbDone,tries:state.tries,dlg:state.dlg},rj);state.dlg=merged.dlg;store.set(LS.dlg,state.dlg);state.fbDone=merged.fbDone;state.exportLog=merged.exportLog;store.set(LS.exportLog,state.exportLog);hwCache.v++;store.set(LS.fbDone,state.fbDone);state.tries=merged.tries;store.set(LS.tries,state.tries);
     state.progress=merged.progress;state.log=merged.log;state.localItems=merged.localItems;state.recall=merged.recall;state.exported=merged.exported;saveProgress();store.set(LS.local,state.localItems);store.set(LS.recall,state.recall);store.set(LS.exported,state.exported);
-    const out=JSON.stringify({updatedAt:new Date().toISOString(),device:navigator.platform||'',progress:state.progress,log:state.log,localItems:state.localItems,recall:state.recall,exported:state.exported,exportLog:state.exportLog,fbDone:state.fbDone,tries:state.tries});
+    const out=JSON.stringify({updatedAt:new Date().toISOString(),device:navigator.platform||'',progress:state.progress,log:state.log,localItems:state.localItems,recall:state.recall,exported:state.exported,exportLog:state.exportLog,fbDone:state.fbDone,tries:state.tries,dlg:state.dlg});
     if(!remote||remote.text!==out){await gh.putText('progress.json',out,remote?remote.sha:null,'progress '+new Date().toISOString().slice(0,16))}
     const t=new Date();store.set(LS.sync,t.toISOString());el.textContent=`${pad2(t.getMonth()+1)}-${pad2(t.getDate())} ${pad2(t.getHours())}:${pad2(t.getMinutes())}`;
     if(!silent)toast('기록을 동기화했어요');
@@ -1937,11 +2090,12 @@ function stopCaptures(){
 }
 function showView(v){
   state.view=v;$$('.view').forEach(s=>s.hidden=true);$('#view-'+v).hidden=false;
-  $$('.tabbar button').forEach(b=>b.classList.toggle('active',b.dataset.view===v||(['practice','summary','homework','test','testsum'].includes(v)&&b.dataset.view==='today')));
+  $$('.tabbar button').forEach(b=>b.classList.toggle('active',b.dataset.view===v||(['practice','summary','homework','test','testsum','dlg'].includes(v)&&b.dataset.view==='today')));
   scrollTop0();stopAllAudio();
   if(v!=='practice'&&(cap||capT))stopCaptures();
   if(v!=='test'&&tCap){const c=tCap;tCap=null;try{c.stop()}catch(e){}}
   if(v!=='homework'&&hwCap)stopCaptures();
+  if(v!=='dlg')dlgHalt();
   if(v==='today')renderToday();if(v==='bank')renderBank();if(v==='stats')renderStats();if(v==='settings')renderSettings();
 }
 function renderToday(){
@@ -1965,7 +2119,7 @@ function renderToday(){
   const since=addDays(todayStr(),-6);const recent=state.log.filter(e=>e.t.slice(0,10)>=since);$('#w7-attempts').textContent=recent.length;const sc=recent.filter(e=>e.score!=null).map(e=>e.score);$('#w7-avg').textContent=sc.length?Math.round(mean(sc)):'—';
   const days=new Set(state.log.map(e=>e.t.slice(0,10)));let streak=0,dd=todayStr();if(!days.has(dd))dd=addDays(dd,-1);while(days.has(dd)){streak++;dd=addDays(dd,-1)}$('#streak').textContent=streak?`${streak}일 연속`:'';
   const ls=store.get(LS.sync,null);$('#sync-state').textContent=!gh.ready()?'미연결':ls?ls.slice(5,16).replace('T',' '):'아직 안 함';
-  renderTakesButton();renderTestCard();
+  renderTakesButton();renderTestCard();renderDlgCard();
   const hl=store.get('bear.hw.last',null);$('#btn-hw-resume').hidden=!(hl&&hl.key&&hl.key.startsWith(todayStr()));
 }
 // ---- priority groups + random practice ----
@@ -2012,8 +2166,9 @@ function renderBank(){
   const list=state.bank.items.filter(i=>(bankFilter.tier===0||i.tier===bankFilter.tier)&&(!bankFilter.lesson||i.lesson===bankFilter.lesson)&&(!q||i.text.toLowerCase().includes(q)||(i.ko||'').includes(q))).sort((a,b)=>{if(a.lesson!==b.lesson)return a.lesson<b.lesson?1:-1;return (a.seq||0)-(b.seq||0)||(a.id<b.id?-1:1)});
   $('#bank-count').textContent=`${list.length}문장`;
   const page=state.bankPage*40;const shown=list.slice(0,page);
-  $('#bank-list').innerHTML=shown.map(i=>{const p=P(i.id);const sc=p?p.avg:null;return`<div class="item"><div class="t"><div class="en">${esc(i.text)}</div>${i.ko?`<div class="k">${esc(i.ko)}</div>`:''}<div class="m"><span class="chip ${tierClass(i.tier)}">${esc((state.bank.tiers[i.tier]||{}).short||i.tier)}</span><span>${esc(i.lesson)}</span>${i.kind!=='sentence'?`<span>${kindLabel(i.kind)}</span>`:''}${i.clip?'':'<span>음성 없음</span>'}<span class="score-pill ${scoreClass(sc)}">${sc==null?'미학습':sc}</span>${p&&p.due?`<span>다음 ${esc(p.due.slice(5))}</span>`:''}</div></div><button class="btn small" data-id="${esc(i.id)}">연습</button></div>`}).join('')||'<p class="small muted">문장이 없어요.</p>';
+  $('#bank-list').innerHTML=shown.map(i=>{const p=P(i.id);const sc=p?p.avg:null;return`<div class="item"><div class="t"><div class="en">${esc(i.text)}</div>${i.ko?`<div class="k">${esc(i.ko)}</div>`:''}<div class="m"><span class="chip ${tierClass(i.tier)}">${esc((state.bank.tiers[i.tier]||{}).short||i.tier)}</span><span>${esc(i.lesson)}</span>${i.kind!=='sentence'?`<span>${kindLabel(i.kind)}</span>`:''}${i.clip?'':'<span>음성 없음</span>'}<span class="score-pill ${scoreClass(sc)}">${sc==null?'미학습':sc}</span>${p&&p.due?`<span>다음 ${esc(p.due.slice(5))}</span>`:''}</div></div><span class="bank-btns">${inDlg(i)?`<button class="btn small ghost" data-dlg="${esc(i.group)}">대화</button>`:''}<button class="btn small" data-id="${esc(i.id)}">연습</button></span></div>`}).join('')||'<p class="small muted">문장이 없어요.</p>';
   $('#bank-list').querySelectorAll('button[data-id]').forEach(b=>b.addEventListener('click',()=>startSession([b.dataset.id],'단일')));
+  $('#bank-list').querySelectorAll('button[data-dlg]').forEach(b=>b.addEventListener('click',()=>{const d=dlgFind(b.dataset.dlg);if(d)dlgOpen(d)}));
   $('#btn-bank-more').hidden=shown.length>=list.length;$('#btn-bank-more').onclick=()=>{state.bankPage++;renderBank()};
   $('#btn-bank-practice').onclick=()=>startSession(list.slice(0,40).map(i=>i.id),'목록');
   $('#btn-bank-random').onclick=()=>startSession(shuffled(list).slice(0,state.settings.randN||10).map(i=>i.id),'목록 랜덤');
@@ -2153,7 +2308,7 @@ function alignPh(tp,ap){const n=tp.length,m=ap.length,D=[...Array(n+1)].map(()=>
 /* ===================== speaking test (Korean -> English, from memory) ===================== */
 let tst=null,tCap=null;
 const T_GRADE={ok:'맞음',near:'거의',no:'틀림'},T_SRC={hw:'숙제로 낸 문장',done:'연습한 문장',wrong:'시험에서 틀린 문장'};
-function testPools(){const items=state.bank.items.filter(i=>(i.ko||'').trim());return{hw:items.filter(i=>state.exported[i.id]),done:items.filter(i=>P(i.id)),wrong:items.filter(i=>{const r=state.recall[i.id];return r&&r.g&&r.g!=='ok'})}}
+function testPools(){const items=state.bank.items.filter(i=>(i.ko||'').trim()&&!inDlg(i));return{hw:items.filter(i=>state.exported[i.id]),done:items.filter(i=>P(i.id)),wrong:items.filter(i=>{const r=state.recall[i.id];return r&&r.g&&r.g!=='ok'})}}
 // last time wrong first, then never tested, then "거의", then the ones answered right longest ago
 function testOrder(list){const g=i=>{const x=state.recall[i.id];return !x?1:x.g==='no'?0:x.g==='near'?2:3};return shuffled(list).sort((a,b)=>g(a)-g(b)||((state.recall[a.id]||{}).last||'').localeCompare((state.recall[b.id]||{}).last||''))}
 function renderTestCard(){
@@ -2283,6 +2438,284 @@ function bindTest(){
   $('#ts-home').addEventListener('click',()=>showView('today'));
 }
 
+/* ===================== dialogues: take one role and talk with the teacher's recording =====================
+   A dialogue = lines with the same group and two or more roles. Lines with the same seq and role are
+   alternatives (two possible answers to one question): each run uses one of them, in turn.
+   Modes: p = practice (script shown per hint step, every line scored) · t = test (teacher = sound only, my line
+   blank, the exact sentence must be said) · s = shadow (hear the model, say it, no score) · h = homework file. */
+const DLG_M={p:'연습',t:'시험',s:'따라 말하기',h:'숙제 녹음'};
+let dlg=null,dlgCap=null,dlgSel=null;
+function dlgList(){const b=state.bank;if(dlgList._i===b.items)return dlgList._v;const m=new Map();
+  for(const i of b.items){if(!i.group||!i.role)continue;if(!m.has(i.group))m.set(i.group,[]);m.get(i.group).push(i)}
+  const out=[];
+  for(const [g,L] of m){L.sort((a,c)=>(a.seq||0)-(c.seq||0)||(a.id<c.id?-1:1));const roles=[...new Set(L.map(x=>x.role))];if(roles.length<2)continue;
+    const steps=[],at=new Map();for(const i of L){const k=i.seq!=null?i.seq+'|'+i.role:'#'+i.id;if(at.has(k))steps[at.get(k)].push(i);else{at.set(k,steps.length);steps.push([i])}}
+    out.push({g,lines:L,steps,roles,lesson:L.reduce((mx,i)=>/^\d{4}-\d{2}-\d{2}$/.test(i.lesson||'')&&i.lesson>mx?i.lesson:mx,''),sets:[...new Set(L.flatMap(i=>i.sets||[]))]})}
+  out.sort((a,c)=>a.lesson<c.lesson?1:a.lesson>c.lesson?-1:a.g.localeCompare(c.g,'ko'));
+  dlgList._i=b.items;dlgList._v=out;dlgList._ids=new Set(out.flatMap(d=>d.lines.map(i=>i.id)));return out}
+function inDlg(i){dlgList();return !!i&&dlgList._ids.has(i.id)}
+const dlgFind=g=>dlgList().find(d=>d.g===g)||null;
+const dlgKey=(d,r)=>d.g+'|'+r;
+const dlgRec=(d,r)=>state.dlg[dlgKey(d,r)]||null;
+const dlgMineAll=(d,r)=>d.lines.filter(i=>i.role===r);
+// one line per step for this run: of two alternative answers, the one used longer ago
+function dlgPickLines(d,mode){return d.steps.map(alts=>{if(alts.length<2)return alts[0];const last=i=>mode==='t'?((state.recall[i.id]||{}).last||''):((P(i.id)||{}).last||'');return alts.slice().sort((a,b)=>last(a)<last(b)?-1:last(a)>last(b)?1:0)[0]})}
+function dlgState(d){const today=todayStr();const xs=d.roles.map(r=>dlgRec(d,r)).filter(Boolean);if(!xs.length)return{k:'new'};const due=xs.map(x=>x.due).filter(Boolean).sort()[0]||null;return{k:due&&due<=today?'due':'ok',due}}
+// which role and mode to suggest: a role that is due, else one never done, else the one due soonest;
+// practice until a practice run went well, then test; a test with misses sends it back to practice
+function dlgSuggest(d){const today=todayStr(),R=r=>dlgRec(d,r);
+  const due=d.roles.filter(r=>{const x=R(r);return x&&x.due&&x.due<=today}).sort((a,b)=>R(a).due<R(b).due?-1:1);
+  const role=due[0]||d.roles.find(r=>!R(r))||d.roles.slice().sort((a,b)=>((R(a)||{}).due||'')<((R(b)||{}).due||'')?-1:1)[0];
+  const x=R(role);let mode='p';
+  if(x&&x.n){mode=(x.lastT||'')>(x.lastP||'')?(x.ok>=0.75?'t':'p'):(x.avg==null||x.avg>=70?'t':'p')}
+  return{role,mode}}
+function dlgRecText(x){if(!x)return'아직 안 함';const a=[];if(x.n)a.push(`연습 ${x.n}회${x.avg!=null?` · 최근 평균 ${x.avg}점`:''}`);if(x.t)a.push(`시험 ${x.t}회 · 최근 ${Math.round((x.ok||0)*100)}% 맞음`);if(x.s&&!x.n&&!x.t)a.push(`따라 말하기 ${x.s}회`);if(x.due)a.push(`다음 ${x.due.slice(5).replace('-','/')}`);return a.join(' · ')||'아직 안 함'}
+function dlgRecShort(x){if(!x)return'안 함';if(x.t)return`시험 ${Math.round((x.ok||0)*100)}%`;if(x.n)return`연습 ${x.n}회${x.avg!=null?` ${x.avg}점`:''}`;if(x.s)return`따라 ${x.s}회`;return'안 함'}
+function dlgTodayRows(){const focus=new Set([...latestWeekItems(),...weekItems()].map(i=>i.id));
+  const rows=dlgList().map(d=>({d,s:dlgState(d),f:d.lines.some(i=>focus.has(i.id))}));
+  const due=rows.filter(r=>r.s.k==='due').sort((a,b)=>a.s.due<b.s.due?-1:1);
+  return{todo:[...due,...rows.filter(r=>r.s.k==='new'&&r.f)],rest:rows.filter(r=>r.s.k==='new'&&!r.f),all:rows}}
+function dlgRowHtml(r){const d=r.d,s=r.s,sg=dlgSuggest(d);
+  const tag=s.k==='due'?'<span class="chip t3">복습</span>':s.k==='new'?`<span class="chip ${r.f?'t1':''}">${r.f?'이번 수업':'새 대화'}</span>`:`<span class="chip">다음 ${esc((s.due||'').slice(5).replace('-','/'))}</span>`;
+  const recs=d.roles.map(x=>`${esc(x)} ${esc(dlgRecShort(dlgRec(d,x)))}`).join(' · ');
+  return`<div class="dlg-row" data-g="${esc(d.g)}"><div class="pt" data-open="1" role="button" tabindex="0"><div class="pn">${tag} ${esc(d.g)}</div><div class="ps">${d.steps.length}줄${d.lesson?` · ${esc(d.lesson)}`:''} · ${recs}</div></div><button class="btn small ${sg.mode==='p'?'primary':''}" data-go="${esc(sg.role)}" data-m="${sg.mode}">${esc(sg.role)}로 ${DLG_M[sg.mode]}</button></div>`}
+function bindDlgRows(box){box.querySelectorAll('.dlg-row').forEach(el=>{const d=dlgFind(el.dataset.g);if(!d)return;const o=el.querySelector('[data-open]');
+  o.addEventListener('click',()=>dlgOpen(d));o.addEventListener('keydown',e=>{if(e.key==='Enter')dlgOpen(d)});
+  const b=el.querySelector('[data-go]');b.addEventListener('click',()=>dlgStart(d,b.dataset.go,b.dataset.m))})}
+function renderDlgCard(){const L=dlgList();$('#dlg-card').hidden=!L.length;if(!L.length)return;
+  const {todo,rest}=dlgTodayRows();const show=todo.slice(0,3);if(show.length<2)show.push(...rest.slice(0,2-show.length));
+  $('#dlg-today-n').textContent=todo.length?`오늘 ${todo.length}개`:'오늘 할 것 없음';
+  $('#dlg-today').innerHTML=show.map(dlgRowHtml).join('')||'<p class="small muted">대화가 없어요.</p>';bindDlgRows($('#dlg-today'));
+  $('#btn-dlg-all').textContent=`대화 전체 ${L.length}개 보기`}
+function dlgPane(p){['list','pick','run','end'].forEach(k=>{$('#dlg-'+k).hidden=k!==p});scrollTop0()}
+function dlgShowList(){dlgHalt();if(state.view!=='dlg')showView('dlg');dlgPane('list');const {todo,all}=dlgTodayRows();const td=new Set(todo.map(r=>r.d.g));
+  $('#dlg-all').innerHTML=(todo.length?`<h3 style="margin:4px 0 2px">오늘 할 대화</h3>${todo.map(dlgRowHtml).join('')}<h3 style="margin:14px 0 2px">나머지</h3>`:'')+all.filter(r=>!td.has(r.d.g)).map(dlgRowHtml).join('');bindDlgRows($('#dlg-all'))}
+function dlgOpen(d,role){dlgHalt();const from=state.view==='dlg'&&!$('#dlg-list').hidden?'list':'today';
+  dlgSel={d,role:role&&d.roles.includes(role)?role:dlgSuggest(d).role,from};if(state.view!=='dlg')showView('dlg');dlgPane('pick');renderDlgPick()}
+function dlgMarks(i){return i.marks?`<div class="dl-mk">${esc(i.marks)}</div>`:''}
+function renderDlgPick(){const {d,role}=dlgSel,s=state.settings;
+  $('#dlg-pick-name').textContent=d.g;$('#dlg-pick-meta').textContent=[d.lesson,d.sets[0]].filter(Boolean).join(' · ');
+  $('#dlg-roles').innerHTML=d.roles.map(r=>`<button type="button" class="dlg-role ${r===role?'sel':''}" data-r="${esc(r)}"><b>${esc(r)} 맡기</b><span>${d.steps.filter(a=>a[0].role===r).length}줄 · ${esc(dlgRecText(dlgRec(d,r)))}</span></button>`).join('');
+  $('#dlg-roles').querySelectorAll('.dlg-role').forEach(b=>b.addEventListener('click',()=>{dlgSel.role=b.dataset.r;renderDlgPick()}));
+  const others=d.roles.filter(r=>r!==role).join('·');
+  $('#dlg-mode-help').innerHTML=`<b>${esc(role)}</b>는 내가, <b>${esc(others)}</b>는 선생님 녹음이 말해요.<br>연습 — 대본을 보며 말하고 줄마다 점수. 잘하면 다음엔 대본이 첫 글자 → 한글 → 빈칸으로 줄어요.<br>시험 — 선생님 말은 소리만, 내 차례는 빈칸. 문장을 그대로 말해야 맞음.<br>따라 말하기 — 내 줄도 본보기를 먼저 듣고 바로 따라 말하기(점수 없음).<br>숙제 녹음 — 내 대사만 녹음해 제출 파일 만들기.`;
+  $('#dlg-opts').innerHTML=[['dlgAuto','선생님 말 끝나면 바로 녹음',s.dlgAuto!==false],['dlgSlow','선생님 0.8배 속도',!!s.dlgSlow]].map(([k,l,on])=>`<button class="chip ${on?'sel':''}" data-k="${k}">${on?'✓ ':''}${l}</button>`).join('');
+  $('#dlg-opts').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;s[k]=k==='dlgAuto'?s.dlgAuto===false:!s[k];saveSettings();renderDlgPick()}));
+  $('#dlg-script-n').textContent=`${d.steps.length}줄`;
+  $('#dlg-script').innerHTML=d.steps.map(alts=>alts.map((i,k)=>`<div class="ln ${i.role===role?'mine':''}"><span class="r">${k?'또는':esc(i.role)}</span><div><div class="e">${esc(i.text)}</div>${dlgMarks(i)}${i.ko?`<div class="k">${esc(i.ko)}</div>`:''}</div></div>`).join('')).join('')}
+// ---- a run ----
+function dlgHalt(){if(dlgCap){const c=dlgCap;dlgCap=null;try{c.stop()}catch(e){}}if(dlg){dlg.tok++;dlg.phase=dlg.phase==='end'?'end':'halt'}dlgSeq.stop()}
+function dlgStart(d,role,mode,opt={}){
+  if(mode==='h'){dlgHomework(d,role);return}
+  dlgHalt();stopAllAudio();if(dlg&&dlg.ctx){try{dlg.ctx.close()}catch(e){}}
+  // the level meter (auto stop) needs an audio context started by this tap; later recordings reuse it
+  let ctx=null;try{const AC=window.AudioContext||window.webkitAudioContext;ctx=new AC();if(ctx.state!=='running'&&ctx.resume)ctx.resume().catch(()=>{})}catch(e){ctx=null}
+  const x=dlgRec(d,role);const lines=opt.lines||dlgPickLines(d,mode);
+  dlg={d,role,mode,lines,idx:-1,ctx,tok:0,res:{},only:opt.only?new Set(opt.only):null,prev:opt.prev||null,lv:Object.assign({},(x&&x.lv)||{}),slow:!!state.settings.dlgSlow,auto:state.settings.dlgAuto!==false,cur:null,phase:null};
+  if(state.view!=='dlg')showView('dlg');dlgPane('run');$('#dlg-detail').hidden=true;
+  // play a moment of silence inside this tap so the phone lets the later (automatic) playback through; fetch the clips now
+  try{player.play('unlock',wavBlob(new Float32Array(800)))}catch(e){}for(const it of lines)getTeacher(it);
+  $('#dlg-run-meta').innerHTML=`<span class="chip ${mode==='t'?'t3':'t1'}">대화 ${DLG_M[mode]}${dlg.only?' · 틀린 줄':''}</span> <b>${esc(d.g)}</b> · 나 <b class="me-c">${esc(role)}</b> · 선생님 ${esc(d.roles.filter(r=>r!==role).join('·'))}`;
+  dlgNext()}
+function dlgMsg(t){$('#dlg-msg').textContent=t||''}
+function dlgNext(){const D=dlg;if(!D)return;
+  if(D.cur)dlgCommit(D,D.cur.id);
+  D.tok++;if(dlgCap){const c=dlgCap;dlgCap=null;c.stop();$('#dlg-level').hidden=true}stopAllAudio();$('#dlg-detail').hidden=true;D.detail=null;
+  D.idx++;D.cur=null;D.phase=null;
+  if(D.idx>=D.lines.length){dlgFinish();return}
+  const it=D.lines[D.idx];$('#dlg-count').textContent=`${D.idx+1}/${D.lines.length}`;$('#dlg-bar').style.width=(D.idx/D.lines.length*100)+'%';
+  if(it.role!==D.role){D.phase='te';dlgRender();dlgTeacherTurn(it);return}
+  D.cur={id:it.id,takes:[],sel:-1,hint:0,peek:false};D.phase='me';
+  if(D.only&&!D.only.has(it.id)){D.res[it.id]={given:true};dlgRender();dlgCtl();dlgMsg('지난번에 맞힌 줄이에요.');const tk=D.tok;setTimeout(()=>{if(dlg===D&&D.tok===tk)dlgNext()},1300);return}
+  dlgRender();dlgMyTurn(it)}
+// teacher's clip (or the device voice for a line without a clip); done only when it plays to the end
+function dlgPlayLine(it,done){const D=dlg,tk=D?D.tok:0,rate=D&&D.slow?0.8:1;
+  const go=t=>{if(D&&(dlg!==D||D.tok!==tk))return;if(t&&t.blob)player.play('t:'+it.id,t.blob,{rate,ondone:done||null});else speak(spokenText(it.text),()=>{if(done&&!(D&&(dlg!==D||D.tok!==tk)))done()})};
+  if(it.id in teacherCache)go(teacherCache[it.id]);else getTeacher(it).then(go)}
+function dlgTeacherTurn(it){const D=dlg;D.tok++;const tk=D.tok;dlgCtl();dlgMsg(D.mode==='t'?'선생님 말을 들어요 (소리만)':'선생님 차례');
+  dlgPlayLine(it,()=>{if(dlg!==D||D.tok!==tk)return;setTimeout(()=>{if(dlg===D&&D.tok===tk)dlgNext()},300)})}
+function dlgMyTurn(it){const D=dlg,T=D.cur;
+  if(D.mode==='s'){D.tok++;const tk=D.tok;dlgCtl();dlgMsg('본보기를 듣고 바로 따라 말해요');dlgPlayLine(it,()=>{if(dlg===D&&D.tok===tk&&D.cur===T&&D.auto&&!dlgCap)setTimeout(()=>{if(dlg===D&&D.tok===tk&&D.cur===T&&!dlgCap)dlgRecStart()},150)});return}
+  dlgCtl();dlgMsg(D.mode==='t'?'내 차례 — 기억해서 말해요. 막히면 힌트 (한글 → 첫 글자)':'내 차례 — 말이 끝나면 자동으로 멈춰요');
+  if(D.auto){const tk=D.tok;setTimeout(()=>{if(dlg===D&&D.tok===tk&&D.cur===T&&!dlgCap&&!T.takes.length&&!D.res[T.id])dlgRecStart()},250)}}
+function dlgCtl(){const D=dlg;const box=$('#dlg-ctl');box.innerHTML='';if(!D||!['te','me'].includes(D.phase))return;const B=[];const add=(label,cls,fn,dis)=>B.push({label,cls,fn,dis});const last=D.idx>=D.lines.length-1;
+  if(D.phase==='te'){add('▶ 다시 듣기','teacher',()=>dlgTeacherTurn(D.lines[D.idx]));add('넘기기 →','',()=>dlgNext())}
+  else{const T=D.cur,r=D.res[T.id],rec=!!dlgCap;
+    if(r&&r.given)add('다음 →','primary',()=>dlgNext());
+    else if(D.mode==='t'){
+      if(T.graded)add(last?'결과 보기':'다음 →','primary',()=>{if(!(D.res[T.id]||{}).grade){toast('맞음 / 거의 / 틀림 중에 골라 주세요');return}dlgNext()});
+      else{add(T.hint>=2?'힌트 다 봄':T.hint?'힌트 더':'힌트','',()=>dlgHint(),T.hint>=2);add(rec?'■ 멈춤':T.takes.length?'● 다시 녹음':'● 말하기','rec'+(rec?' on':''),()=>dlgRecToggle(),T.busy);
+        if(T.takes.length)add('제출','primary',()=>dlgSubmit(),rec||T.busy||T.sel<0);else add('모르겠어요','',()=>dlgGiveUp(),rec||T.busy)}}
+    else if(D.mode==='s'){add('▶ 본보기','teacher',()=>dlgModel());add(rec?'■ 멈춤':r&&r.take?'● 다시':'● 따라 말하기','rec'+(rec?' on':''),()=>dlgRecToggle());add(last?'끝내기':'다음 →',r&&r.take?'primary':'',()=>dlgNext(),rec)}
+    else{add('▶ 본보기','teacher',()=>dlgModel(),T.busy);add(rec?'■ 멈춤':r&&r.att?'● 다시':'● 말하기','rec'+(rec?' on':''),()=>dlgRecToggle(),T.busy);add(last?'끝내기':'다음 →',r&&r.att?'primary':'',()=>dlgNext(),rec||T.busy)}}
+  for(const b of B){const el=document.createElement('button');el.type='button';el.className='btn '+b.cls;el.textContent=b.label;el.disabled=!!b.dis;el.addEventListener('click',b.fn);box.appendChild(el)}}
+function dlgModel(){const D=dlg;if(!D||!D.cur)return;let again=D.mode==='s';if(dlgCap){const c=dlgCap;dlgCap=null;try{c.stop()}catch(e){}$('#dlg-level').hidden=true;again=true;dlgRender()}
+  else if(player.busy||speechBusy()){D.tok++;stopAllAudio();return}D.tok++;const it=state.bank.byId[D.cur.id],T=D.cur,tk=D.tok;dlgCtl();dlgMsg('본보기를 들어요'+(again&&D.auto?' — 끝나면 바로 녹음해요':''));
+  dlgPlayLine(it,again?()=>{if(dlg===D&&D.tok===tk&&D.cur===T&&D.auto&&!dlgCap)setTimeout(()=>{if(dlg===D&&D.tok===tk&&D.cur===T&&!dlgCap)dlgRecStart()},150)}:null)}
+function dlgHint(){const D=dlg,T=D&&D.cur;if(!T||T.hint>=2)return;T.hint++;dlgRender();dlgCtl()}
+async function dlgRecToggle(){if(dlgCap){await dlgStop();return}await dlgRecStart()}
+async function dlgRecStart(){const D=dlg;if(!D||D.phase!=='me'||dlgCap)return;D.tok++;stopAllAudio();
+  const c=new Capture({ctx:D.ctx});dlgCap=c;dlgCtl();dlgMsg('마이크 여는 중…');
+  try{await c.start()}catch(e){if(dlgCap===c)dlgCap=null;dlgCtl();dlgMsg('');micError(e);return}
+  if(dlgCap!==c){try{c.stop()}catch(e){}return}
+  $('#dlg-level').hidden=false;dlgMsg('말하세요… (끝나면 자동으로 멈춰요)');dlgRender();
+  const lv=$('#dlg-level i');c.onlevel=v=>{lv.style.width=clamp(v*500,2,100)+'%'};c.onauto=()=>{if(dlgCap===c)dlgStop()};
+  setTimeout(()=>{if(dlgCap===c&&!c.meterWorks){dlgMsg('다 말하면 ■ 멈춤을 눌러 주세요.');$('#dlg-level').hidden=true}},1800)}
+async function dlgStop(){const c=dlgCap;if(!c)return;dlgCap=null;$('#dlg-level').hidden=true;const D=dlg,T=D&&D.cur;dlgCtl();dlgMsg('확인 중…');
+  let blob=await c.stop();if(!D||dlg!==D||D.cur!==T||!T)return;let pcm;
+  try{pcm=await blobToPcm16(blob)}catch(e){dlgMsg('녹음을 읽지 못했어요. 다시 말해 주세요.');return}
+  pcm=normPcm(lowCut(pcm));blob=wavBlob(pcm);
+  const me=analyzeVoice(pcm);if(!me.span||me.dur<0.3){dlgMsg('소리가 거의 안 잡혔어요. 다시 말해 주세요.');dlgRender();dlgCtl();return}
+  const take={blob,me,pcm};
+  if(D.mode==='t'){T.takes.push(take);if(T.takes.length>5)T.takes.shift();T.sel=T.takes.length-1;dlgRender();dlgCtl();dlgMsg('녹음했어요. ▶로 들어 보고 제출하거나 다시 녹음하세요.');return}
+  if(D.mode==='s'){const p=D.res[T.id]||{};D.res[T.id]={take,tries:(p.tries||0)+1};dlgRender();dlgCtl();dlgMsg('녹음했어요.');
+    if(D.auto){const tk=D.tok;setTimeout(()=>{if(dlg===D&&D.tok===tk&&D.cur===T&&!dlgCap)dlgNext()},700)}return}
+  T.busy=true;dlgCtl();dlgMsg(state.settings.azureKey&&state.settings.azureKey.trim()?'정밀 평가 중…':'비교 중…');
+  const sc=await dlgScore(state.bank.byId[T.id],pcm,blob,me);if(dlg!==D||D.cur!==T)return;T.busy=false;
+  const p=D.res[T.id]||{};const r={take,att:sc.att,score:sc.score,err:sc.err,tries:(p.tries||0)+1,best:p.best??null,bestTake:p.bestTake||null,bestAtt:p.bestAtt||null,peek:!!(p.peek||T.peek)};
+  if(sc.score!=null&&(r.best==null||sc.score>=r.best)){r.best=sc.score;r.bestTake=take;r.bestAtt=sc.att}
+  D.res[T.id]=r;dlgRender();dlgCtl();if(D.detail===T.id)dlgDetail(T.id,true);
+  dlgMsg(sc.score==null?(sc.err?`점수 없음 — ${sc.err}`:'점수를 못 냈어요. 다시 말해 보세요.'):sc.score>=85?'좋아요! 다음으로 가요.':'자세히를 눌러 단어별로 보거나 다시 말해 보세요.')}
+// the same scoring as practice and the single-sentence test: Azure words (or on-device recognition) + teacher comparison
+async function dlgScore(it0,pcm,blob,me,opt={}){const it=sItem(it0);let az=null,asrR=null,err='';
+  if(state.settings.azureKey&&state.settings.azureKey.trim()){try{az=parseAzure(await azureAssess(pcm,it.text));if(az&&az.text)asrR=asrCompare(it.text,[az.text])}catch(e){err=azureErrText(e)}}
+  if(!asrR&&state.settings.asrMode==='device'&&state.settings.asrConsent){try{const text=await asr.run(asrInput(me));asrR=asrCompare(it.text,[text])}catch(e){err=err||e.message}}
+  let att=null;try{const te=await getTeacher(it);let prof=null;if(te&&te.an&&!te.local&&it.words)prof=te.profile||(te.profile=teacherProfile(te.an,it.words,it.text));
+    att={id:Date.now(),item:it,blob,me,te,cmp:te&&te.an?compareWithTeacher(te.an,me,it,te.local?null:prof):null,asr:az?null:asrR,azure:az,noTake:!!opt.noTake};finalizeAttempt(att)}catch(e){att=null}
+  return{att,asr:asrR,err,score:att&&att.view&&att.view.overall!=null?Math.round(att.view.overall):null}}
+async function dlgSubmit(){const D=dlg,T=D&&D.cur;if(!T||T.sel<0||!T.takes[T.sel]||T.busy)return;if(dlgCap){const c=dlgCap;dlgCap=null;await c.stop();$('#dlg-level').hidden=true}D.tok++;stopAllAudio();
+  const k=T.takes[T.sel];T.busy=true;dlgCtl();dlgMsg(state.settings.azureKey&&state.settings.azureKey.trim()?'채점 중…':'확인 중…');
+  const sc=await dlgScore(state.bank.byId[T.id],k.pcm,k.blob,k.me,{noTake:true});if(dlg!==D||D.cur!==T)return;T.busy=false;
+  const a=sc.asr;let auto=null;if(a){auto=a.accuracy>=85?'ok':a.accuracy>=55?'near':'no';if(T.hint&&auto==='ok')auto='near'}
+  D.res[T.id]={take:k,att:sc.att,asr:a,score:sc.score,err:sc.err,auto,grade:auto,hint:T.hint};T.graded=true;dlgRender();dlgCtl();
+  dlgMsg(a?'채점했어요. 판정이 다르면 아래에서 바꾸세요.':`자동 채점을 못 했어요${sc.err?` (${sc.err})`:''}. 들어 보고 직접 골라 주세요.`)}
+function dlgGiveUp(){const D=dlg,T=D&&D.cur;if(!T)return;if(dlgCap){const c=dlgCap;dlgCap=null;c.stop();$('#dlg-level').hidden=true}D.tok++;stopAllAudio();
+  D.res[T.id]={grade:'no',auto:'no',none:true,hint:T.hint};T.graded=true;dlgRender();dlgCtl();dlgMsg('정답을 확인하고 다음으로 가요.')}
+// a line is recorded when the run moves past it
+function dlgCommit(D,id){const r=D.res[id];if(!r||r.done||r.given)return;r.done=true;const lv=D.lv[id]||0;
+  if(D.mode==='p'&&r.best!=null){applyGrade(id,gradeFromScore(r.best),r.best);D.lv[id]=r.best>=85&&!r.peek?Math.min(3,lv+1):r.best<65?Math.max(0,lv-1):lv}
+  if(D.mode==='t'&&r.grade){const g=r.grade,q=state.recall[id]||{n:0,ok:0,near:0,no:0,hist:[]};q.n=(q.n||0)+1;q[g]=(q[g]||0)+1;q.g=g;q.last=new Date().toISOString();q.hint=!!r.hint;
+    if(g==='ok'&&r.score!=null){q.score=r.score;applyGrade(id,gradeFromScore(r.score),r.score)}q.hist=(q.hist||[]).concat([g]).slice(-6);state.recall[id]=q;store.set(LS.recall,state.recall);
+    if(g==='no'){const p=P(id);if(p){const tm=addDays(todayStr(),1);if(!p.due||p.due>tm){p.due=tm;saveProgress()}}}
+    D.lv[id]=g==='ok'&&!r.hint?Math.max(lv,2):g==='no'?Math.min(lv,1):lv}}
+// ---- the chat ----
+function dlgTokHtml(att){return att.view.toks.map(t=>`<span class="w ${t.status==='missing'?'bad':t.status}">${esc(t.text)}</span>`).join(' ')}
+function dlgAsrHtml(text,a){const {disp,map}=mapRefToDisplay(text),mk=disp.map(()=>null),rk={ok:0,warn:1,bad:2};
+  if(a)a.status.forEach((x,k)=>{const d=map[k];if(d==null)return;const v=x==='ok'?'ok':x==='near'?'warn':'bad';if(mk[d]==null||rk[v]>rk[mk[d]])mk[d]=v});
+  return disp.map((w,d)=>`<span class="w ${mk[d]||''}">${esc(w)}</span>`).join(' ')}
+const dlgBtn=(act,id,label,cls,extra='')=>`<button type="button" class="btn small ${cls||''}" data-act="${act}" data-id="${esc(id)}" ${extra}>${label}</button>`;
+function dlgLineHtml(D,it,k,final){const mine=it.role===D.role,cur=!final&&k===D.idx,r=D.res[it.id]||null,T=cur&&mine?D.cur:null;
+  let body='',who=mine?`나 · ${esc(it.role)}`:`${esc(it.role)} · 선생님`;
+  if(!mine){const show=final||D.mode!=='t';
+    body=show?`<div class="dl-en">${esc(it.text)}</div>${D.mode==='p'||final?dlgMarks(it):''}${it.ko?`<div class="dl-ko">${esc(it.ko)}</div>`:''}`:`<div class="dl-hide">🔊 소리만 — 대본은 시험이 끝나면 보여요</div>`;
+    body+=`<div class="dl-acts">${dlgBtn('t',it.id,show?'▶ 듣기':'▶ 다시 듣기','teacher')}</div>`}
+  else if(r&&r.given)body=`<div class="dl-en">${esc(it.text)}</div><div class="dl-ko">지난번에 맞힌 줄</div>`;
+  else if(D.mode==='t'){
+    if(r&&('grade' in r)){const ok=r.grade==='ok';
+      body=`<div class="dl-en">${r.asr?dlgAsrHtml(sItem(it).text,r.asr):esc(it.text)}</div>${it.ko?`<div class="dl-ko">${esc(it.ko)}</div>`:''}`;
+      body+=`<div class="dl-sc">${r.none?'말하지 않고 넘김':r.asr?`들린 말: "${esc(r.asr.transcript||'')}" · 단어 일치 ${r.asr.accuracy}%${r.asr.extras&&r.asr.extras.length?` · 문장에 없는 말: ${esc(r.asr.extras.join(', '))}`:''}`:esc(r.err?`자동 채점 실패 (${r.err})`:'자동 채점 못 함')}${r.hint?` · 힌트 ${r.hint}단계 봄`:''}</div>`;
+      body+=`<div class="dl-grade">${['ok','near','no'].map(g=>`<button type="button" class="${r.grade===g?'sel':''}" data-act="g" data-g="${g}" data-id="${esc(it.id)}" ${final?'disabled':''}>${T_GRADE[g]}${g==='ok'&&ok&&r.score!=null?` ${r.score}점`:''}</button>`).join('')}</div>`;
+      body+=`<div class="dl-acts">${r.take?dlgBtn('m',it.id,'▶ 내 말','me'):''}${dlgBtn('tm',it.id,'▶ 선생님','teacher')}${r.att&&r.att.view&&ok?dlgBtn('det',it.id,'자세히',''):''}</div>`}
+    else if(T){body=`<div class="dl-hide">${dlgCap?'● 녹음 중…':'내 차례'}</div>`;
+      if(T.hint>=1&&it.ko)body+=`<div class="dl-ko">${esc(it.ko)}</div>`;
+      if(T.hint>=2)body+=`<div class="t-hint">${esc(hintText(it.text))} (${baseTokens(sItem(it).text).length}단어)</div>`;
+      if(T.takes.length)body+=`<div class="t-take-list">${T.takes.map((x,i)=>`<div class="t-take ${i===T.sel?'sel':''}" data-act="sel" data-i="${i}" data-id="${esc(it.id)}"><span class="r"></span><span class="l">녹음 ${i+1} · ${x.me.dur.toFixed(1)}초</span>${dlgBtn('tp',it.id,'▶','',`data-i="${i}"`)}</div>`).join('')}</div>`}
+    else body=`<div class="dl-en">${esc(it.text)}</div><div class="dl-ko">답하지 않음</div>`}
+  else if(D.mode==='s'){body=`<div class="dl-en">${esc(it.text)}</div>${dlgMarks(it)}${it.ko?`<div class="dl-ko">${esc(it.ko)}</div>`:''}`;
+    if(cur&&dlgCap)body+=`<div class="dl-sc">● 녹음 중…</div>`;
+    body+=`<div class="dl-acts">${r&&r.take?dlgBtn('m',it.id,'▶ 내 말','me'):''}${final?dlgBtn('tm',it.id,'▶ 선생님','teacher'):''}</div>`}
+  else{ // practice
+    if(r&&r.att&&r.att.view){const A=final&&r.bestAtt&&r.bestAtt.view?r.bestAtt:r.att,sc0=final&&r.best!=null?r.best:r.score;
+      body=`<div class="dl-en">${dlgTokHtml(A)}</div>${it.ko?`<div class="dl-ko">${esc(it.ko)}</div>`:''}`;
+      const v=A.view,tip=(v.hints[0]||{}).t||'';
+      body+=`<div class="dl-sc"><span class="score-pill ${scoreClass(sc0)}">${sc0==null?'점수 없음':sc0+'점'}</span>${!final&&r.tries>1&&r.best!=null?`<span>최고 ${r.best}</span>`:final&&r.tries>1?`<span>${r.tries}번 중 최고</span>`:''}${sc0!=null?esc(v.parts.filter(x=>x[1]!=null).map(x=>`${x[0]} ${Math.round(x[1])}`).join(' · ')):esc(r.err||'')}</div>${tip&&!final?`<div class="dl-tip">${esc(tip)}</div>`:''}`;
+      body+=`<div class="dl-acts">${dlgBtn('m',it.id,'▶ 내 말','me')}${dlgBtn('tm',it.id,'▶ 선생님','teacher')}${dlgBtn('det',it.id,D.detail===it.id&&!$('#dlg-detail').hidden?'자세히 닫기':'자세히','')}</div>`}
+    else if(T){const lv=T.peek?0:(D.lv[it.id]||0);
+      if(dlgCap)body+=`<div class="dl-sc">● 녹음 중…</div>`;else if(T.busy)body+=`<div class="dl-sc">평가 중…</div>`;
+      body+=lv===0?`<div class="dl-en">${esc(it.text)}</div>${dlgMarks(it)}${it.ko?`<div class="dl-ko">${esc(it.ko)}</div>`:''}`:lv===1?`<div class="t-hint">${esc(hintText(it.text))}</div>${it.ko?`<div class="dl-ko">${esc(it.ko)}</div>`:''}`:lv===2?`<div class="dl-ko big">${esc(it.ko||'(한글 뜻 없음)')}</div>`:`<div class="dl-hide">기억해서 말해 보세요</div>`;
+      if(lv>0)body+=`<div class="dl-acts">${dlgBtn('peek',it.id,'대본 보기','')}<span class="dl-lv">대본 ${['전체','첫 글자','한글만','없음'][lv]} 단계</span></div>`}
+    else body=`<div class="dl-en">${esc(it.text)}</div><div class="dl-ko">${final?'말하지 않음':'넘김'}</div>`}
+  return`<div class="dl-row ${mine?'me':'te'}${cur?' cur':''}" data-k="${k}"><div class="dl-who">${who}</div><div class="dl-bub">${body}</div></div>`}
+function dlgChatHtml(D,final){const n=final?D.lines.length:Math.min(D.idx+1,D.lines.length);let h='';for(let k=0;k<n;k++)h+=dlgLineHtml(D,D.lines[k],k,final);return h}
+function dlgRender(){const D=dlg;if(!D)return;$('#dlg-chat').innerHTML=dlgChatHtml(D,false);const c=$('#dlg-chat .dl-row.cur');if(c)try{c.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){c.scrollIntoView()}}
+function dlgChatClick(e){const b=e.target.closest('[data-act]');const D=dlg;if(!b||!D||b.disabled)return;const act=b.dataset.act,id=b.dataset.id,it=id&&state.bank.byId[id];
+  if(['t','tm','m','tp'].includes(act)&&dlgCap){toast('녹음 중이에요. 먼저 멈춰 주세요.');return}
+  if(act==='t'||act==='tm'){if(!it)return;if(player.busy||speechBusy()){D.tok++;stopAllAudio();dlgCtl();return}
+    if(act==='t'&&D.phase==='te'&&D.lines[D.idx]&&D.lines[D.idx].id===id){dlgTeacherTurn(it);return}
+    D.tok++;dlgCtl();dlgPlayLine(it,null);return}
+  if(act==='m'){const r=D.res[id],k=r&&(D.phase==='end'&&r.bestTake?r.bestTake:r.take);if(!k)return;if(player.busy){D.tok++;stopAllAudio();return}D.tok++;player.play('dm:'+id+':'+(r.tries||0)+(k===r.bestTake?'b':''),k.blob);return}
+  if(act==='peek'){if(D.cur&&D.cur.id===id){D.cur.peek=true;dlgRender()}return}
+  if(act==='sel'||act==='tp'){const T=D.cur;if(!T||T.id!==id)return;const i=+b.dataset.i;T.sel=i;
+    if(act==='tp'){e.stopPropagation();if(player.busy){D.tok++;stopAllAudio();dlgRender();dlgCtl();return}D.tok++;player.play('dt:'+id+':'+i+':'+T.takes.length,T.takes[i].blob)}
+    dlgRender();dlgCtl();return}
+  if(act==='g'){const r=D.res[id];if(r&&!r.done){r.grade=b.dataset.g;dlgRender();dlgCtl()}return}
+  if(act==='det'){dlgDetail(id);return}}
+// word-by-word view of one scored line (the same chips as practice), with the review request
+function dlgDetail(id,refresh){const D=dlg,r=D&&D.res[id],box=$('#dlg-detail');if(!r||!r.att||!r.att.view)return;
+  if(!refresh&&D.detail===id&&!box.hidden){box.hidden=true;D.detail=null;if(D.phase==='end')$('#dlg-end-chat').innerHTML=dlgChatHtml(D,true);else dlgRender();return}
+  D.detail=id;D.wsel=null;const att=r.att,v=att.view,item=state.bank.byId[id];
+  $('#dlg-d-text').textContent=item.text;
+  $('#dlg-d-parts').innerHTML=`<b class="num" style="color:${scoreColor(v.overall)}">${v.overall==null?'—':Math.round(v.overall)}</b> <span class="small muted">${esc(v.parts.filter(x=>x[1]!=null).map(x=>`${x[0]} ${Math.round(x[1])}`).join(' · '))}</span>`;
+  const wb=$('#dlg-wchips'),det=$('#dlg-word-detail');det.hidden=true;const pts=pointTokSet(att,att.item);
+  wb.innerHTML=v.toks.map((tk,d)=>chipHtml(tk,d,false,pts.has(d))).join('')+v.extras.map(w=>`<span class="wc extra" title="문장에 없는 말"><span class="wt">+ ${esc(w)}</span></span>`).join('');
+  wb.querySelectorAll('button.wc').forEach(b=>b.addEventListener('click',()=>{const d=+b.dataset.d;D.wsel=D.wsel===d?null:d;wb.querySelectorAll('button.wc').forEach(x=>x.classList.toggle('sel',+x.dataset.d===D.wsel));if(D.wsel==null)det.hidden=true;else showTokenDetail(att,d,det)}));
+  renderPointChecks(att,item,null,'#dlg-pchk','#dlg-pchk-list');
+  $('#dlg-hints').innerHTML=v.hints.map(h=>`<li class="${h.c}">${esc(h.t)}</li>`).join('');
+  const rb=$('#dlg-report');rb.disabled=false;rb.textContent='채점이 이상해요 → 검토 요청';$('#dlg-report-box').hidden=true;$('#dlg-report-note').value='';rb.onclick=()=>{const x=$('#dlg-report-box');x.hidden=!x.hidden;if(!x.hidden)$('#dlg-report-note').focus()};
+  $('#dlg-report-send').onclick=async()=>{const sb=$('#dlg-report-send');sb.disabled=true;sb.textContent='보내는 중…';try{await postReport(att,($('#dlg-report-note').value||'').trim(),false);$('#dlg-report-box').hidden=true;rb.textContent='검토 요청 보냄 ✓';rb.disabled=true;toast('검토 요청을 보냈어요')}catch(e){toast('보내지 못했어요: '+e.message,4000)}finally{sb.disabled=false;sb.textContent='보내기'}};
+  if(D.phase==='end'){const host=$('#dlg-end-detail-host');if(box.parentNode!==host)host.appendChild(box)}else{const host=$('#dlg-run-detail-host');if(box.parentNode!==host)host.appendChild(box)}
+  box.hidden=false;if(D.phase==='end')$('#dlg-end-chat').innerHTML=dlgChatHtml(D,true);else dlgRender();
+  if(!refresh)setTimeout(()=>{try{box.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}},60)}
+// ---- end of a run ----
+function dlgFinish(){const D=dlg;if(!D)return;D.phase='end';D.tok++;stopAllAudio();if(dlgCap){const c=dlgCap;dlgCap=null;c.stop()}
+  const mine=D.lines.filter(i=>i.role===D.role),res={n:mine.length};
+  if(D.mode==='p'){const sc=mine.map(i=>(D.res[i.id]||{}).best).filter(v=>v!=null);res.avg=sc.length?Math.round(mean(sc)):null;res.done=sc.length}
+  if(D.mode==='t'){const g=mine.map(i=>{const r=D.res[i.id];return r&&r.given?'ok':(r&&r.grade)||'no'});res.okN=g.filter(x=>x==='ok').length;res.near=g.filter(x=>x==='near').length;res.ok=mine.length?res.okN/mine.length:0;res.done=mine.filter(i=>{const r=D.res[i.id];return r&&!r.given&&r.grade&&!r.none}).length;res.miss=mine.filter((i,k)=>g[k]!=='ok').map(i=>i.id)}
+  if(D.mode==='s')res.done=mine.filter(i=>D.res[i.id]&&D.res[i.id].take).length;
+  if(res.done||D.mode==='t')dlgLog(D,res);
+  dlgPane('end');$('#dlg-detail').hidden=true;D.detail=null;
+  $('#dlg-end-h').textContent=D.mode==='t'?`대화 시험 — ${res.okN}/${res.n}줄 맞음`:D.mode==='p'?`대화 연습 끝${res.avg!=null?` — 평균 ${res.avg}점`:''}`:`따라 말하기 끝 — ${res.done}/${res.n}줄`;
+  const x=dlgRec(D.d,D.role);
+  $('#dlg-end-sum').innerHTML=`<p class="small muted" style="margin:6px 0 0">${esc(D.d.g)} · 나 ${esc(D.role)}<br>${esc(dlgRecText(x))}</p>${D.mode==='t'&&res.near?`<p class="small muted" style="margin:4px 0 0">'거의' ${res.near}줄은 맞음으로 치지 않아요.</p>`:''}${D.mode==='t'&&res.miss.length?`<p class="small" style="margin:4px 0 0">틀린 줄은 내일 다시 나와요.</p>`:''}`;
+  const B=[];const add=(label,cls,fn)=>B.push([label,cls,fn]);
+  const hasTakes=D.lines.some(i=>{const r=D.res[i.id];return r&&(r.take||r.bestTake)});
+  if(hasTakes)add('▶ 대화로 듣기','teacher',e=>dlgPlayAll(e.currentTarget));
+  if(D.mode==='t'){if(res.miss.length)add(`틀린 ${res.miss.length}줄만 다시`,'primary',()=>dlgStart(D.d,D.role,'t',{only:res.miss,lines:D.lines}));add(`${D.role} 연습`,'',()=>dlgStart(D.d,D.role,'p'))}
+  else{add(`${D.role}로 시험`,'primary',()=>dlgStart(D.d,D.role,'t'));add(D.mode==='p'?'다시 연습':'다시','',()=>dlgStart(D.d,D.role,D.mode))}
+  const other=D.d.roles.find(r=>r!==D.role);if(other)add(`${other} 맡아서 ${DLG_M[D.mode==='s'?'s':'p']}`,'',()=>dlgStart(D.d,other,D.mode==='s'?'s':'p'));
+  add('오늘 화면으로','ghost',()=>showView('today'));
+  const bx=$('#dlg-end-btns');bx.innerHTML='';for(const [l,c,f] of B){const el=document.createElement('button');el.type='button';el.className='btn '+c;el.textContent=l;el.addEventListener('click',f);bx.appendChild(el)}
+  $('#dlg-end-chat').innerHTML=dlgChatHtml(D,true);syncIfReady(true)}
+function dlgLog(D,res){const k=dlgKey(D.d,D.role),x=Object.assign({n:0,t:0,s:0,ivl:0,lv:{},hist:[]},state.dlg[k]||{}),now=new Date().toISOString(),today=todayStr();
+  x.lv=Object.assign({},x.lv,D.lv);
+  if(D.mode==='t'){x.t++;x.lastT=now;x.ok=Math.round(res.ok*100)/100;let ivl=x.ivl||0;ivl=res.ok>=0.999?(ivl<1?3:Math.round(ivl*2.5)):res.ok>=0.75?(ivl<1?2:Math.max(ivl+1,Math.round(ivl*1.4))):1;x.ivl=Math.min(60,ivl);x.due=addDays(today,x.ivl)}
+  else if(D.mode==='p'){x.n++;x.lastP=now;x.avg=res.avg;if((x.ivl||0)<3||res.avg==null||res.avg<75)x.due=addDays(today,1);else if(!x.due||x.due<=today)x.due=addDays(today,1)}
+  else{x.s=(x.s||0)+1;x.lastS=now;if(!x.due)x.due=addDays(today,1)}
+  x.last=now;x.hist=(x.hist||[]).concat([{t:now,m:D.mode,n:res.n,avg:res.avg??null,ok:res.ok??null}]).slice(-12);state.dlg[k]=x;store.set(LS.dlg,state.dlg)}
+// the whole dialogue as one conversation: teacher's lines + my recordings, in order
+const dlgSeq={tok:0,on:false,ui:null,stop(){if(!this.on)return;this.tok++;this.on=false;stopAllAudio();const u=this.ui;this.ui=null;if(u)u(false)}};
+function dlgPlayAll(btn){const D=dlg;if(!D)return;if(dlgSeq.on){dlgSeq.stop();return}
+  const list=[];for(const it of D.lines){const r=D.res[it.id];if(it.role===D.role){const k=r&&(r.bestTake||r.take);if(k)list.push({blob:k.blob,k:it.id})}else list.push({it})}
+  const label=btn.textContent;const ui=on=>{btn.textContent=on?'■ 멈춤':label};stopAllAudio();const tk=++dlgSeq.tok;dlgSeq.on=true;dlgSeq.ui=ui;ui(true);let i=0;
+  const step=()=>{if(dlgSeq.tok!==tk)return;if(i>=list.length){dlgSeq.on=false;dlgSeq.ui=null;ui(false);return}const x=list[i++];const next=()=>{if(dlgSeq.tok===tk)setTimeout(step,350)};
+    if(x.blob)player.play('dq:'+x.k+':'+tk,x.blob,{ondone:next});
+    else getTeacher(x.it).then(t=>{if(dlgSeq.tok!==tk)return;if(t&&t.blob)player.play('t:'+x.it.id,t.blob,{ondone:next});else speak(spokenText(x.it.text),()=>{if(dlgSeq.tok===tk)next()})})};
+  step()}
+function dlgExit(){const D=dlg;if(!D){showView('today');return}if(D.phase==='end'){showView('today');return}
+  if(D.cur)dlgCommit(D,D.cur.id);const any=D.lines.some(i=>{const r=D.res[i.id];return r&&!r.given&&(r.att||r.take||r.grade)});
+  if(any)dlgFinish();else{dlgHalt();dlgOpen(D.d,D.role)}}
+// ---- homework: my lines only, optionally with the teacher's lines in between in the file ----
+function dlgHomework(d,role){const ids=dlgMineAll(d,role).map(i=>i.id);startHomework(ids,`${d.g} · ${role}`,{dlg:{g:d.g,role}})}
+function bindDlg(){
+  $('#btn-dlg-all').addEventListener('click',dlgShowList);
+  $('#dlg-list-exit').addEventListener('click',()=>showView('today'));
+  $('#dlg-pick-exit').addEventListener('click',()=>{if(dlgSel&&dlgSel.from==='list')dlgShowList();else showView('today')});
+  $$('#dlg-modes [data-m]').forEach(b=>b.addEventListener('click',()=>{if(dlgSel)dlgStart(dlgSel.d,dlgSel.role,b.dataset.m)}));
+  $('#dlg-exit').addEventListener('click',dlgExit);
+  $('#dlg-chat').addEventListener('click',dlgChatClick);$('#dlg-end-chat').addEventListener('click',dlgChatClick);
+  $('#dlg-detail-close').addEventListener('click',()=>{const D=dlg;$('#dlg-detail').hidden=true;if(D){D.detail=null;if(D.phase==='end')$('#dlg-end-chat').innerHTML=dlgChatHtml(D,true);else dlgRender()}});
+}
+
 /* ===================== homework recording (submit one file) ===================== */
 let hw=null,hwCap=null;
 function loadScriptAny(urls){return(async()=>{for(const u of urls){try{await new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s)});return true}catch(e){}}return false})()}
@@ -2290,13 +2723,13 @@ function hwKey(id){return 'hw:'+hw.id+':'+id}
 async function startHomework(ids,label,opt={}){
   if(!ids.length){toast('녹음할 문장이 없어요');return}
   const key=todayStr()+'|'+label;
-  hw={id:key,ids:ids.slice(),idx:0,takes:{},wavs:{},label,blob:null,ext:'mp3',listBlob:null,skip:new Set(store.get('bear.hw.skip.'+key,[]))};
+  hw={id:key,ids:ids.slice(),idx:0,takes:{},wavs:{},label,blob:null,ext:'mp3',listBlob:null,skip:new Set(store.get('bear.hw.skip.'+key,[])),dlg:opt.dlg||null};
   const keys=await idb.keys('hw:'+key+':');
   for(const k of keys){const id=k.slice(('hw:'+key+':').length);const v=await idb.get(k);if(v&&v.pcm&&hw.ids.includes(id))hw.takes[id]=new Float32Array(v.pcm)}
   // takes from practice (best of that day) fill sentences not yet recorded here
   if(opt.fromDay)for(const id of hw.ids){if(hw.takes[id])continue;const v=await idb.get('take:'+opt.fromDay+':'+id);if(v&&v.pcm16){const a=new Int16Array(v.pcm16),f=new Float32Array(a.length);for(let i=0;i<a.length;i++)f[i]=a[i]/32768;hw.takes[id]=f;await idb.set(hwKey(id),{pcm:f.buffer,at:Date.now()})}}
   const firstMissing=hw.ids.findIndex(id=>!hw.takes[id]);hw.idx=firstMissing<0?0:firstMissing;
-  store.set('bear.hw.last',{key,ids:hw.ids,label,fromDay:opt.fromDay||null});
+  store.set('bear.hw.last',{key,ids:hw.ids,label,fromDay:opt.fromDay||null,dlg:opt.dlg||null});
   showView('homework');renderHw();
   if(keys.length)toast(`저장된 녹음 ${Object.keys(hw.takes).length}개를 불러왔어요`);
 }
@@ -2315,6 +2748,11 @@ function renderHw(){
   $('#hw-list').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{hw.idx=+b.dataset.i;renderHw()}));
   $('#hw-share').hidden=!hw.blob;$('#hw-download').hidden=!hw.blob;$('#hw-list-download').hidden=!hw.listBlob;$('#hw-file-info').textContent=hw.blob?`${(hw.blob.size/1048576).toFixed(1)} MB · ${hw.ext} + ${hw.listExt==='txt'?'메모장':'Word'}`:'';
   $('#hw-teacher').textContent='▶ 듣기';getTeacher(item);
+  {const d=item.group&&inDlg(item)?dlgFind(item.group):null;let ctx='';if(d){const k=d.lines.findIndex(x=>x.id===item.id);const pv=k>0?d.lines.slice(0,k).reverse().find(x=>x.role!==item.role):null;ctx=`<b>${esc(item.role)}</b> 대사${pv?` · 앞 대사 ${esc(pv.role)}: ${esc(pv.text)}`:''}`}
+    $('#hw-ctx').innerHTML=ctx;$('#hw-ctx').hidden=!ctx}
+  const dd=hw.dlg&&dlgFind(hw.dlg.g);$('#hw-dlg-row').hidden=!dd;
+  if(dd){const on=!!state.settings.hwDlgT;$('#hw-dlg-opt').innerHTML=`<button class="chip ${on?'':'sel'}" data-v="0">내 대사만</button><button class="chip ${on?'sel':''}" data-v="1">선생님 대사도 사이에 넣기</button>`;
+    $('#hw-dlg-opt').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{state.settings.hwDlgT=b.dataset.v==='1';saveSettings();hw.blob=null;hw.listBlob=null;renderHw()}))}
 }
 async function hwToggleRecord(){
   const btn=$('#hw-rec');if(hwCap){await hwStopRecord();return}
@@ -2351,7 +2789,11 @@ function hwPlayTeacher(){
 async function hwBuild(){
   const ids=hw.ids.filter(id=>hw.takes[id]&&!hw.skip.has(id));if(!ids.length){toast('녹음된 문장이 없어요');return}
   const gap=new Float32Array(Math.round(16000*0.7));let total=0;const parts=[],starts=[];
-  for(const id of ids){const t=hw.takes[id];starts.push(total/16000);let peak=0;for(let i=0;i<t.length;i++)peak=Math.max(peak,Math.abs(t[i]));const g=peak>0?Math.min(16,0.89/peak):1;const u=new Float32Array(t.length);for(let i=0;i<t.length;i++)u[i]=t[i]*g;parts.push(u,gap);total+=u.length+gap.length}
+  // a dialogue can go in as the whole conversation: the teacher's recorded lines between mine (lines without a recording are left out)
+  const dd=hw.dlg&&dlgFind(hw.dlg.g),withT=!!(dd&&state.settings.hwDlgT);const seq=[];
+  if(withT){for(const it of dd.lines){if(it.role===hw.dlg.role){if(ids.includes(it.id))seq.push({id:it.id,pcm:hw.takes[it.id]})}else{const t=await getTeacher(it);if(t&&t.pcm&&!t.local)seq.push({id:it.id,pcm:trimSilence(maskOutsideWords(t.pcm,it.words)),te:true})}}}
+  else for(const id of ids)seq.push({id,pcm:hw.takes[id]});
+  for(const x of seq){const t=x.pcm;starts.push(total/16000);let peak=0;for(let i=0;i<t.length;i++)peak=Math.max(peak,Math.abs(t[i]));const g=peak>0?Math.min(16,0.89/peak):1;const u=new Float32Array(t.length);for(let i=0;i<t.length;i++)u[i]=t[i]*g;parts.push(u,gap);total+=u.length+gap.length}
   const all=new Float32Array(total);let o=0;for(const p of parts){all.set(p,o);o+=p.length}
   $('#hw-build').disabled=true;$('#hw-build').textContent='만드는 중…';
   let blob=null,ext='mp3';
@@ -2362,12 +2804,12 @@ async function hwBuild(){
   if(!blob){blob=new Blob([toWav(all)],{type:'audio/wav'});ext='wav'}
   hw.blob=blob;hw.ext=ext;hw.fileName=`homework-${todayStr()}.${ext}`;
   for(const id of ids){logExport(id,todayStr());state.exported[id]=todayStr()}store.set(LS.exported,state.exported);store.set(LS.exportLog,state.exportLog);
-  const fmt=state.settings.hwFmt==='txt'?'txt':'docx';const info={title:'영어 숙제 녹음',date:todayStr(),label:hw.label,file:hw.fileName,secs:all.length/16000,rows:ids.map((id,i)=>({n:i+1,t:starts[i],en:state.bank.byId[id].text,ko:state.bank.byId[id].ko||''}))};
+  const fmt=state.settings.hwFmt==='txt'?'txt':'docx';const info={title:'영어 숙제 녹음',date:todayStr(),label:hw.label,file:hw.fileName,secs:all.length/16000,unit:withT?'줄':'문장',rows:seq.map((x,i)=>{const it=state.bank.byId[x.id];const who=it.role&&inDlg(it)?`${it.role}${x.te?' (선생님)':''}: `:'';return{n:i+1,t:starts[i],en:who+it.text,ko:it.ko||''}})};
   hw.listBlob=fmt==='txt'?listTxt(info):listDocx(info);hw.listExt=fmt;hw.listName=`homework-${todayStr()}.${fmt}`;
   const la=$('#hw-list-download');if(la.href)URL.revokeObjectURL(la.href);la.href=URL.createObjectURL(hw.listBlob);la.download=hw.listName;
   $('#hw-build').disabled=false;$('#hw-build').textContent='다시 만들기';
   const a=$('#hw-download');if(a.href)URL.revokeObjectURL(a.href);a.href=URL.createObjectURL(blob);a.download=hw.fileName;
-  renderHw();toast(`${ids.length}문장, ${fmtClock(all.length/16000)} · 녹음과 목록 파일 준비됨`);
+  renderHw();toast(`${ids.length}문장${withT?` + 선생님 ${seq.length-ids.length}줄`:''}, ${fmtClock(all.length/16000)} · 녹음과 목록 파일 준비됨`);
 }
 function hwShare(){
   if(!hw||!hw.blob)return;const file=new File([hw.blob],hw.fileName,{type:hw.blob.type});const files=[file];
@@ -2379,7 +2821,7 @@ function hwShare(){
 }
 function fmtClock(sec){sec=Math.max(0,Math.round(sec));return `${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`}
 // sentence list as a Notepad file (UTF-8 with BOM, Windows line ends)
-function listTxt(I){const L=[I.title,`${I.date} · ${I.label} · ${I.rows.length}문장 · ${fmtClock(I.secs)}`,`녹음 파일: ${I.file}`,''];for(const r of I.rows){L.push(`${r.n}. [${fmtClock(r.t)}] ${r.en}`);if(r.ko)L.push(`    ${r.ko}`)}return new Blob(['\uFEFF'+L.join('\r\n')+'\r\n'],{type:'text/plain;charset=utf-8'})}
+function listTxt(I){const L=[I.title,`${I.date} · ${I.label} · ${I.rows.length}${I.unit||'문장'} · ${fmtClock(I.secs)}`,`녹음 파일: ${I.file}`,''];for(const r of I.rows){L.push(`${r.n}. [${fmtClock(r.t)}] ${r.en}`);if(r.ko)L.push(`    ${r.ko}`)}return new Blob(['\uFEFF'+L.join('\r\n')+'\r\n'],{type:'text/plain;charset=utf-8'})}
 // sentence list as a Word file: a minimal .docx (zip, stored) written here, no library needed
 function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++){c^=u[i];for(let k=0;k<8;k++)c=(c>>>1)^(0xEDB88320&-(c&1))}return(c^0xFFFFFFFF)>>>0}
 function zipStore(files){const enc=new TextEncoder(),out=[],cen=[];let off=0;
@@ -2391,13 +2833,13 @@ function zipStore(files){const enc=new TextEncoder(),out=[],cen=[];let off=0;
 function listDocx(I){const x=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   const run=(t,o={})=>`<w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Malgun Gothic"/>${o.b?'<w:b/>':''}${o.c?`<w:color w:val="${o.c}"/>`:''}<w:sz w:val="${o.sz||24}"/></w:rPr><w:t xml:space="preserve">${x(t)}</w:t></w:r>`;
   const par=(runs,o={})=>`<w:p><w:pPr><w:spacing w:before="${o.before||0}" w:after="${o.after==null?60:o.after}"/>${o.ind?`<w:ind w:left="${o.ind}"/>`:''}${o.keep?'<w:keepNext/>':''}</w:pPr>${runs}</w:p>`;
-  let body=par(run(I.title,{b:1,sz:32}),{after:80})+par(run(`${I.date} · ${I.label} · ${I.rows.length}문장 · ${fmtClock(I.secs)}`,{c:'666666',sz:20}),{after:0})+par(run(`녹음 파일: ${I.file}`,{c:'666666',sz:20}),{after:240});
+  let body=par(run(I.title,{b:1,sz:32}),{after:80})+par(run(`${I.date} · ${I.label} · ${I.rows.length}${I.unit||'문장'} · ${fmtClock(I.secs)}`,{c:'666666',sz:20}),{after:0})+par(run(`녹음 파일: ${I.file}`,{c:'666666',sz:20}),{after:240});
   for(const r of I.rows){body+=par(run(`${r.n}. `,{b:1})+run(`[${fmtClock(r.t)}] `,{c:'888888',sz:20})+run(r.en),{before:120,after:r.ko?0:60,keep:!!r.ko});if(r.ko)body+=par(run(r.ko,{c:'666666',sz:20}),{ind:360,after:60})}
   const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
   return zipStore([{name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'},
     {name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'},
     {name:'word/document.xml',data:doc}])}
-function hwCopyList(){const txt=hw.ids.filter(id=>hw.takes[id]&&!hw.skip.has(id)).map((id,i)=>`${i+1}. ${state.bank.byId[id].text}`).join('\n');navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>toast('문장 목록을 복사했어요')).catch(()=>toast('복사가 막혀 있어요'))}
+function hwCopyList(){const txt=hw.ids.filter(id=>hw.takes[id]&&!hw.skip.has(id)).map((id,i)=>{const it=state.bank.byId[id];return`${i+1}. ${it.role&&inDlg(it)?it.role+': ':''}${it.text}`}).join('\n');navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>toast('문장 목록을 복사했어요')).catch(()=>toast('복사가 막혀 있어요'))}
 async function hwClear(){if(!hw)return;for(const id of hw.ids)await idb.del(hwKey(id));hw.takes={};hw.wavs={};hw.blob=null;renderHw();toast('이 숙제 녹음을 지웠어요')}
 async function latestTakeDay(){const m=await takeDays();const ds=Object.keys(m).sort();if(!ds.length)return null;const d=ds[ds.length-1];return{d,ids:m[d].filter(id=>state.bank.byId[id])}}
 async function takeOrder(day,ids){const r=[];for(const id of ids){const v=await idb.get('take:'+day+':'+id);r.push({id,first:v&&v.first||0})}return r.sort((a,b)=>a.first-b.first).map(x=>x.id)}
@@ -2408,7 +2850,7 @@ async function renderTakesButton(){const b=$('#btn-hw-takes');if(!b)return;const
 function bindHomework(){
   $('#btn-hw-set').addEventListener('click',()=>startHomework(weekItems().sort(sortNew).map(i=>i.id),weekLabel()));
   $('#btn-hw-lesson').addEventListener('click',()=>{const L=latestLesson();const ids=state.bank.items.filter(i=>i.lesson===L).sort(sortNew).map(i=>i.id);startHomework(ids,L?L+' 수업':'최신 수업')});
-  $('#btn-hw-resume').addEventListener('click',()=>{const l=store.get('bear.hw.last',null);if(l)startHomework(l.ids,l.label,{fromDay:l.fromDay||undefined})});
+  $('#btn-hw-resume').addEventListener('click',()=>{const l=store.get('bear.hw.last',null);if(l)startHomework(l.ids,l.label,{fromDay:l.fromDay||undefined,dlg:l.dlg||undefined})});
   $('#btn-hw-takes').addEventListener('click',()=>startTakesHomework());
   $('#hw-skip').addEventListener('click',()=>{const id=hw.ids[hw.idx];hw.skip.has(id)?hw.skip.delete(id):hw.skip.add(id);store.set('bear.hw.skip.'+hw.id,[...hw.skip]);hw.blob=null;hw.listBlob=null;renderHw()});
   $('#hw-exit').addEventListener('click',()=>showView('today'));
@@ -2425,7 +2867,7 @@ function bindHomework(){
 
 /* ===================== wiring ===================== */
 function bind(){
-  bindHomework();bindTest();
+  bindHomework();bindTest();bindDlg();
   $$('.tabbar button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
   $('#btn-weak').addEventListener('click',()=>{const w=state.bank.items.filter(i=>{const p=P(i.id);return p&&p.avg!=null&&p.avg<75}).sort((a,b)=>P(a.id).avg-P(b.id).avg).slice(0,10);if(!w.length){toast('아직 취약 문장이 없어요');return}startSession(w.map(i=>i.id),'취약')});
   $('#btn-random').addEventListener('click',()=>startSession(shuffled(state.bank.items).slice(0,10).map(i=>i.id),'랜덤'));
@@ -2454,7 +2896,7 @@ function bind(){
   $('#bank-lesson').addEventListener('change',e=>{bankFilter.lesson=e.target.value;state.bankPage=1;renderBank()});
   bindSettings();
   asr.onchange=()=>{if(cur&&cur.current&&cur.current.asrState==='running')renderAsrBox(cur.current);if(state.view==='settings')renderAsrState()};
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){stopAllAudio();if(cap||capT||hwCap){stopCaptures();if(state.view==='practice')$('#rec-msg').textContent='앱을 벗어나서 녹음을 멈췄어요. 다시 녹음해 주세요.'}}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){stopAllAudio();if(dlgCap){const c=dlgCap;dlgCap=null;try{c.stop()}catch(e){}$('#dlg-level').hidden=true;if(dlg){dlg.tok++;dlgCtl();dlgMsg('앱을 벗어나서 녹음을 멈췄어요. 다시 녹음해 주세요.')}}if(cap||capT||hwCap){stopCaptures();if(state.view==='practice')$('#rec-msg').textContent='앱을 벗어나서 녹음을 멈췄어요. 다시 녹음해 주세요.'}}});
   window.addEventListener('resize',()=>{if(cur&&cur.current&&$('#graph-wrap').open)drawAligned(cur.current)});
 }
 async function init(){
